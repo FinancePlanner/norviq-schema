@@ -1,0 +1,104 @@
+meta {
+  name: Create a stock holding
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/stocks
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "symbol": "",
+    "shares": 0,
+    "buyPrice": 0,
+    "buyDate": "",
+    "notes": ""
+  }
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{baseUrl}}/stocks
+    method: POST
+    mode: json
+    body:json: {
+      {
+        "symbol": "",
+        "shares": 0,
+        "buyPrice": 0,
+        "buyDate": "",
+        "notes": ""
+      }
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "id": "",
+          "symbol": "",
+          "shares": 0,
+          "buyPrice": 0,
+          "buyDate": "",
+          "notes": ""
+        }
+      '''
+    }
+  }
+}
+
+example {
+  name: 401 Response
+  description: Unauthorized
+  
+  request: {
+    url: {{baseUrl}}/stocks
+    method: POST
+    mode: json
+    body:json: {
+      {
+        "symbol": "",
+        "shares": 0,
+        "buyPrice": 0,
+        "buyDate": "",
+        "notes": ""
+      }
+    }
+  }
+  
+  response: {
+    status: {
+      code: 401
+      text: Unauthorized
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}

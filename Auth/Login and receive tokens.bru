@@ -1,0 +1,87 @@
+meta {
+  name: Login and receive tokens
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearar {{accessToken}}
+}
+
+body:json {
+  {
+    "email": "user@example.com",
+    "password": "password123"
+  }
+}
+
+vars:pre-request {
+  accessToken: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI3QTIzNUY0MS00NEVFLTRCNzgtQUE3NC02Q0Y4M0QyQTU5QzQiLCJleHAiOjE3NzExNTYyMTAuNTIzNjc1fQ.0qs5zPERs_-IxM6o5Vz4n2Jf1j2fUOrDhGYoZC5JIdA
+}
+
+script:post-response {
+  if (res.getStatus() >= 200 && res.getStatus() < 300) {
+      const data = res.getBody();
+      const token = data.accessToken || data.token; 
+  
+      if (!token) throw new Error("Login succeeded but no token
+    found in response");
+  
+      // runtime var (works across requests in current run)
+      bru.setVar("token", token);
+  
+      // optional: env vars (can persist)
+      bru.setEnvVar("accessToken", token, { persist: true });
+      if (data.refreshToken) {
+        bru.setEnvVar("refreshToken", data.refreshToken,
+    { persist: true });
+      }
+    }
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{baseUrl}}/auth/login
+    method: POST
+    mode: json
+    body:json: {
+      {
+        "email": "",
+        "password": ""
+      }
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "token": "",
+          "userId": "",
+          "expiresIn": 0,
+          "refreshToken": "",
+          "refreshExpiresIn": 0
+        }
+      '''
+    }
+  }
+}

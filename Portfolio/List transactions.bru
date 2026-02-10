@@ -1,0 +1,53 @@
+meta {
+  name: List transactions
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/transactions
+  body: none
+  auth: inherit
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{baseUrl}}/transactions
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+          {
+            "id": "",
+            "accountId": "",
+            "instrumentId": "",
+            "type": "",
+            "quantity": 0,
+            "price": 0,
+            "currency": "",
+            "tradeDate": "",
+            "settleDate": "",
+            "fees": 0
+          }
+        ]
+      '''
+    }
+  }
+}

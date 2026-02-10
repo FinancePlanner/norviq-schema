@@ -1,0 +1,54 @@
+meta {
+  name: List lots
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/lots
+  body: none
+  auth: inherit
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{baseUrl}}/lots
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+          {
+            "id": "",
+            "accountId": "",
+            "instrumentId": "",
+            "openDate": "",
+            "closeDate": "",
+            "openQuantity": 0,
+            "remainingQuantity": 0,
+            "openPrice": 0,
+            "currency": "",
+            "realizedPnl": 0,
+            "status": ""
+          }
+        ]
+      '''
+    }
+  }
+}

@@ -1,0 +1,55 @@
+meta {
+  name: Search symbols/companies
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/search
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~q: 
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{baseUrl}}/search
+    method: GET
+    mode: none
+    params:query: {
+      ~q: 
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+          {
+            "symbol": "",
+            "name": "",
+            "exchange": "",
+            "currency": "",
+            "conid": ""
+          }
+        ]
+      '''
+    }
+  }
+}

@@ -1,0 +1,45 @@
+meta {
+  name: Get a quote for a symbol
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/quote/:symbol
+  body: none
+  auth: inherit
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{baseUrl}}/quote/:symbol
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "symbol": "",
+          "price": 0,
+          "currency": "",
+          "asOf": ""
+        }
+      '''
+    }
+  }
+}

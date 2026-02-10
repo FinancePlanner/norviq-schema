@@ -1,0 +1,53 @@
+meta {
+  name: Get price history for a symbol
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/history/:symbol
+  body: none
+  auth: inherit
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{baseUrl}}/history/:symbol
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "symbol": "",
+          "currency": "",
+          "bars": [
+            {
+              "date": "",
+              "open": 0,
+              "high": 0,
+              "low": 0,
+              "close": 0,
+              "volume": 0
+            }
+          ]
+        }
+      '''
+    }
+  }
+}

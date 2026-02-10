@@ -1,0 +1,50 @@
+meta {
+  name: Profit and loss by symbol
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/pnl
+  body: none
+  auth: inherit
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{baseUrl}}/pnl
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "baseCurrency": "",
+          "items": [
+            {
+              "symbol": "",
+              "currency": "",
+              "realizedPnl": 0,
+              "unrealizedPnl": 0
+            }
+          ]
+        }
+      '''
+    }
+  }
+}

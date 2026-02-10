@@ -1,0 +1,52 @@
+meta {
+  name: Get an FX rate
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/fx
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~pair: 
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{baseUrl}}/fx
+    method: GET
+    mode: none
+    params:query: {
+      ~pair: 
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "base": "",
+          "quote": "",
+          "rate": 0,
+          "date": ""
+        }
+      '''
+    }
+  }
+}

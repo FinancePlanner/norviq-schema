@@ -1,0 +1,138 @@
+meta {
+  name: Update a stock holding
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/stocks/:stockId
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "symbol": "",
+    "shares": 0,
+    "buyPrice": 0,
+    "buyDate": "",
+    "notes": ""
+  }
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{baseUrl}}/stocks/:stockId
+    method: PUT
+    mode: json
+    body:json: {
+      {
+        "symbol": "",
+        "shares": 0,
+        "buyPrice": 0,
+        "buyDate": "",
+        "notes": ""
+      }
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "id": "",
+          "symbol": "",
+          "shares": 0,
+          "buyPrice": 0,
+          "buyDate": "",
+          "notes": ""
+        }
+      '''
+    }
+  }
+}
+
+example {
+  name: 401 Response
+  description: Unauthorized
+  
+  request: {
+    url: {{baseUrl}}/stocks/:stockId
+    method: PUT
+    mode: json
+    body:json: {
+      {
+        "symbol": "",
+        "shares": 0,
+        "buyPrice": 0,
+        "buyDate": "",
+        "notes": ""
+      }
+    }
+  }
+  
+  response: {
+    status: {
+      code: 401
+      text: Unauthorized
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}
+
+example {
+  name: 404 Response
+  description: Not Found
+  
+  request: {
+    url: {{baseUrl}}/stocks/:stockId
+    method: PUT
+    mode: json
+    body:json: {
+      {
+        "symbol": "",
+        "shares": 0,
+        "buyPrice": 0,
+        "buyDate": "",
+        "notes": ""
+      }
+    }
+  }
+  
+  response: {
+    status: {
+      code: 404
+      text: Not Found
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}

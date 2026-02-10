@@ -1,0 +1,138 @@
+meta {
+  name: Update a target
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{baseUrl}}/targets/:targetId
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "symbol": "",
+    "scenario": "",
+    "targetPrice": 0,
+    "targetDate": "",
+    "rationale": ""
+  }
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{baseUrl}}/targets/:targetId
+    method: PUT
+    mode: json
+    body:json: {
+      {
+        "symbol": "",
+        "scenario": "",
+        "targetPrice": 0,
+        "targetDate": "",
+        "rationale": ""
+      }
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "id": "",
+          "symbol": "",
+          "scenario": "",
+          "targetPrice": 0,
+          "targetDate": "",
+          "rationale": ""
+        }
+      '''
+    }
+  }
+}
+
+example {
+  name: 401 Response
+  description: Unauthorized
+  
+  request: {
+    url: {{baseUrl}}/targets/:targetId
+    method: PUT
+    mode: json
+    body:json: {
+      {
+        "symbol": "",
+        "scenario": "",
+        "targetPrice": 0,
+        "targetDate": "",
+        "rationale": ""
+      }
+    }
+  }
+  
+  response: {
+    status: {
+      code: 401
+      text: Unauthorized
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}
+
+example {
+  name: 404 Response
+  description: Not Found
+  
+  request: {
+    url: {{baseUrl}}/targets/:targetId
+    method: PUT
+    mode: json
+    body:json: {
+      {
+        "symbol": "",
+        "scenario": "",
+        "targetPrice": 0,
+        "targetDate": "",
+        "rationale": ""
+      }
+    }
+  }
+  
+  response: {
+    status: {
+      code: 404
+      text: Not Found
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}

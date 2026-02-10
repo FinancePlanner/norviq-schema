@@ -1,0 +1,61 @@
+meta {
+  name: Upload a CSV and preview parsed rows
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/brokers/import/csv
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{baseUrl}}/brokers/import/csv
+    method: POST
+    mode: none
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "items": [
+            {
+              "line": 0,
+              "symbol": "",
+              "shares": 0,
+              "buyPrice": 0,
+              "buyDate": "",
+              "notes": ""
+            }
+          ],
+          "errors": [
+            {
+              "line": 0,
+              "message": ""
+            }
+          ]
+        }
+      '''
+    }
+  }
+}
