@@ -16,6 +16,7 @@ Think of this repo as the project’s “schema”/contract for the backend API:
 - `MarketData/` – quotes, FX rates, symbol search, price history
 - `Portfolio/` – summary, performance, PnL, lots, transactions
 - `Research/` – CRUD for research notes
+- `Statistics/` – overview, market, portfolio, watchlist, and stock analytics endpoints
 - `Stocks/` – CRUD for stock holdings
 - `Targets/` – CRUD for targets
 - `Watchlist/` – CRUD for watchlist items
@@ -44,6 +45,7 @@ All URLs are written relative to `{{baseUrl}}`.
 | Auth | Resend a password reset code | POST | `{{baseUrl}}/auth/resend-reset` | `Auth/Resend a password reset code.bru` |
 | Auth | Reset password using a reset code | POST | `{{baseUrl}}/auth/reset-password` | `Auth/Reset password using a reset code.bru` |
 | Brokers | List broker connections | GET | `{{baseUrl}}/brokers` | `Brokers/List broker connections.bru` |
+| Brokers | Get a broker connection | GET | `{{baseUrl}}/brokers/:provider` | `Brokers/Get a broker connection.bru` |
 | Brokers | List broker holdings | GET | `{{baseUrl}}/brokers/holdings` | `Brokers/List broker holdings.bru` |
 | Brokers | Trigger an IBKR sync run | POST | `{{baseUrl}}/brokers/ibkr/sync` | `Brokers/Trigger an IBKR sync run.bru` |
 | Brokers | Upload a CSV and preview parsed rows | POST | `{{baseUrl}}/brokers/import/csv` | `Brokers/Upload a CSV and preview parsed rows.bru` |
@@ -64,6 +66,21 @@ All URLs are written relative to `{{baseUrl}}`.
 | Research | Get a research note by id | GET | `{{baseUrl}}/research/:researchId` | `Research/Get a research note by id.bru` |
 | Research | List research notes | GET | `{{baseUrl}}/research` | `Research/List research notes.bru` |
 | Research | Update a research note | PUT | `{{baseUrl}}/research/:researchId` | `Research/Update a research note.bru` |
+| Statistics | Calendar performance statistics | GET | `{{baseUrl}}/statistics/stocks/calendar-performance` | `Statistics/Calendar performance statistics.bru` |
+| Statistics | Contribution analysis statistics | GET | `{{baseUrl}}/statistics/stocks/contribution-analysis` | `Statistics/Contribution analysis statistics.bru` |
+| Statistics | Currency split statistics | GET | `{{baseUrl}}/statistics/stocks/currency-split` | `Statistics/Currency split statistics.bru` |
+| Statistics | Market statistics for tracked symbols | GET | `{{baseUrl}}/statistics/market` | `Statistics/Market statistics for tracked symbols.bru` |
+| Statistics | Notes quality metrics | GET | `{{baseUrl}}/statistics/stocks/notes-quality` | `Statistics/Notes quality metrics.bru` |
+| Statistics | Overview statistics for the authenticated user | GET | `{{baseUrl}}/statistics/overview` | `Statistics/Overview statistics for the authenticated user.bru` |
+| Statistics | Scenario tracking statistics | GET | `{{baseUrl}}/statistics/stocks/scenario-tracking` | `Statistics/Scenario tracking statistics.bru` |
+| Statistics | Sector allocation statistics | GET | `{{baseUrl}}/statistics/stocks/sector-allocation` | `Statistics/Sector allocation statistics.bru` |
+| Statistics | Statistics for imported stocks | GET | `{{baseUrl}}/statistics/imported-stocks` | `Statistics/Statistics for imported stocks.bru` |
+| Statistics | Statistics for looklist ideas | GET | `{{baseUrl}}/statistics/looklist` | `Statistics/Statistics for looklist ideas.bru` |
+| Statistics | Statistics for watchlist symbols | GET | `{{baseUrl}}/statistics/watchlist` | `Statistics/Statistics for watchlist symbols.bru` |
+| Statistics | Stock allocation statistics | GET | `{{baseUrl}}/statistics/stocks/allocation` | `Statistics/Stock allocation statistics.bru` |
+| Statistics | Stock-level scorecard statistics | GET | `{{baseUrl}}/statistics/stocks/scorecard` | `Statistics/Stock-level scorecard statistics.bru` |
+| Statistics | Volatility snapshot statistics | GET | `{{baseUrl}}/statistics/stocks/volatility-snapshot` | `Statistics/Volatility snapshot statistics.bru` |
+| Statistics | Winners vs losers statistics | GET | `{{baseUrl}}/statistics/stocks/winners-losers` | `Statistics/Winners vs losers statistics.bru` |
 | Stocks | Create a stock holding | POST | `{{baseUrl}}/stocks` | `Stocks/Create a stock holding.bru` |
 | Stocks | Delete a stock holding | DELETE | `{{baseUrl}}/stocks/:stockId` | `Stocks/Delete a stock holding.bru` |
 | Stocks | Get a stock holding by id | GET | `{{baseUrl}}/stocks/:stockId` | `Stocks/Get a stock holding by id.bru` |

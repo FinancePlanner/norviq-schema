@@ -1,0 +1,175 @@
+meta {
+  name: Notes quality metrics
+  type: http
+  seq: 15
+}
+
+get {
+  url: {{baseUrl}}/statistics/stocks/notes-quality
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{baseUrl}}/statistics/stocks/notes-quality
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "generatedAt": "",
+          "importedStocks": {
+            "totalPositions": 0,
+            "totalMarketValue": 0,
+            "totalCostBasis": 0,
+            "totalUnrealizedPnl": 0,
+            "totalRealizedPnl": 0,
+            "stockSummaries": [
+              {
+                "symbol": "",
+                "marketValue": 0,
+                "weightPercent": 0,
+                "dailyChangePercent": 0,
+                "unrealizedPnl": 0
+              }
+            ],
+            "stockAllocations": [
+              {
+                "symbol": "",
+                "value": 0,
+                "weightPercent": 0
+              }
+            ],
+            "sectorAllocations": [
+              {
+                "sector": "",
+                "value": 0,
+                "weightPercent": 0
+              }
+            ],
+            "calendarPerformance": [
+              {
+                "date": "",
+                "pnl": 0,
+                "pnlPercent": 0,
+                "isUpDay": false
+              }
+            ]
+          },
+          "watchlist": {
+            "totalSymbols": 0,
+            "symbolsWithNotes": 0,
+            "sectorAllocations": [
+              {
+                "sector": "",
+                "value": 0,
+                "weightPercent": 0
+              }
+            ],
+            "topWatched": [
+              {
+                "symbol": "",
+                "mentionCount": 0
+              }
+            ]
+          },
+          "looklist": {
+            "totalIdeas": 0,
+            "activeIdeas": 0,
+            "ideasWithTarget": 0,
+            "ideasByConviction": [
+              {
+                "conviction": "",
+                "count": 0
+              }
+            ]
+          },
+          "market": {
+            "benchmarkSymbol": "",
+            "benchmarkChange1D": 0,
+            "benchmarkChange1W": 0,
+            "benchmarkChange1M": 0,
+            "benchmarkChangeYtd": 0,
+            "heatmap": [
+              {
+                "symbol": "",
+                "changePercent": 0
+              }
+            ]
+          }
+        }
+      '''
+    }
+  }
+}
+
+example {
+  name: 401 Response
+  description: Unauthorized
+  
+  request: {
+    url: {{baseUrl}}/statistics/stocks/notes-quality
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    status: {
+      code: 401
+      text: Unauthorized
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}
+
+example {
+  name: 501 Response
+  description: Not Implemented
+  
+  request: {
+    url: {{baseUrl}}/statistics/stocks/notes-quality
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    status: {
+      code: 501
+      text: Not Implemented
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}

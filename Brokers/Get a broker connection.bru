@@ -1,0 +1,48 @@
+meta {
+  name: Get a broker connection
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/brokers/:provider
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{baseUrl}}/brokers/:provider
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "id": "",
+          "provider": "",
+          "status": ""
+        }
+      '''
+    }
+  }
+}
