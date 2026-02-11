@@ -1,0 +1,110 @@
+meta {
+  name: Save a news item
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/news
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "symbol": "",
+    "headline": "",
+    "source": "",
+    "url": "",
+    "summary": "",
+    "publishedAt": ""
+  }
+}
+
+example {
+  name: 201 Response
+  description: Created
+  
+  request: {
+    url: {{baseUrl}}/news
+    method: POST
+    mode: json
+    body:json: {
+      {
+        "symbol": "",
+        "headline": "",
+        "source": "",
+        "url": "",
+        "summary": "",
+        "publishedAt": ""
+      }
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 201
+      text: Created
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "id": "",
+          "symbol": "",
+          "headline": "",
+          "source": "",
+          "url": "",
+          "summary": "",
+          "publishedAt": "",
+          "createdAt": "",
+          "updatedAt": ""
+        }
+      '''
+    }
+  }
+}
+
+example {
+  name: 401 Response
+  description: Unauthorized
+  
+  request: {
+    url: {{baseUrl}}/news
+    method: POST
+    mode: json
+    body:json: {
+      {
+        "symbol": "",
+        "headline": "",
+        "source": "",
+        "url": "",
+        "summary": "",
+        "publishedAt": ""
+      }
+    }
+  }
+  
+  response: {
+    status: {
+      code: 401
+      text: Unauthorized
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}

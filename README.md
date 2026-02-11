@@ -14,6 +14,7 @@ Think of this repo as the project’s “schema”/contract for the backend API:
 - `Brokers/` – broker connections, holdings, imports (CSV), IBKR sync trigger
 - `Health/` – basic uptime checks
 - `MarketData/` – quotes, FX rates, symbol search, price history
+- `News/` – CRUD for saved news items
 - `Portfolio/` – summary, performance, PnL, lots, transactions
 - `Research/` – CRUD for research notes
 - `Statistics/` – overview, market, portfolio, watchlist, and stock analytics endpoints
@@ -56,6 +57,11 @@ All URLs are written relative to `{{baseUrl}}`.
 | MarketData | Get an FX rate | GET | `{{baseUrl}}/fx` | `MarketData/Get an FX rate.bru` |
 | MarketData | Get price history for a symbol | GET | `{{baseUrl}}/history/:symbol` | `MarketData/Get price history for a symbol.bru` |
 | MarketData | Search symbols/companies | GET | `{{baseUrl}}/search` | `MarketData/Search symbols-companies.bru` |
+| News | List saved news items | GET | `{{baseUrl}}/news` | `News/List saved news items.bru` |
+| News | Save a news item | POST | `{{baseUrl}}/news` | `News/Save a news item.bru` |
+| News | Get a news item by id | GET | `{{baseUrl}}/news/:newsId` | `News/Get a news item by id.bru` |
+| News | Update a news item | PUT | `{{baseUrl}}/news/:newsId` | `News/Update a news item.bru` |
+| News | Delete a news item | DELETE | `{{baseUrl}}/news/:newsId` | `News/Delete a news item.bru` |
 | Portfolio | List lots | GET | `{{baseUrl}}/lots` | `Portfolio/List lots.bru` |
 | Portfolio | List transactions | GET | `{{baseUrl}}/transactions` | `Portfolio/List transactions.bru` |
 | Portfolio | Portfolio performance points | GET | `{{baseUrl}}/portfolio/performance` | `Portfolio/Portfolio performance points.bru` |

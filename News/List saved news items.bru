@@ -1,0 +1,91 @@
+meta {
+  name: List saved news items
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/news
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+params:query {
+  ~symbol: 
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{baseUrl}}/news
+    method: GET
+    mode: none
+    params:query: {
+      ~symbol: 
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+          {
+            "id": "",
+            "symbol": "",
+            "headline": "",
+            "source": "",
+            "url": "",
+            "summary": "",
+            "publishedAt": "",
+            "createdAt": "",
+            "updatedAt": ""
+          }
+        ]
+      '''
+    }
+  }
+}
+
+example {
+  name: 401 Response
+  description: Unauthorized
+  
+  request: {
+    url: {{baseUrl}}/news
+    method: GET
+    mode: none
+    params:query: {
+      ~symbol: 
+    }
+  }
+  
+  response: {
+    status: {
+      code: 401
+      text: Unauthorized
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}
