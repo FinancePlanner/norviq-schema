@@ -5,7 +5,7 @@ meta {
 }
 
 get {
-  url: {{baseUrl}}/
+  url: {{baseUrl}}/health
   body: none
   auth: inherit
 }
@@ -15,14 +15,14 @@ example {
   description: OK
   
   request: {
-    url: {{baseUrl}}/
+    url: {{baseUrl}}/health
     method: GET
     mode: none
   }
   
   response: {
     headers: {
-      Content-Type: text/plain
+      Content-Type: application/json
     }
   
     status: {
@@ -31,9 +31,11 @@ example {
     }
   
     body: {
-      type: text
+      type: json
       content: '''
-  
+        {
+          "status": "ok"
+        }
       '''
     }
   }

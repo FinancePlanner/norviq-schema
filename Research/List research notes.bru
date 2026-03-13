@@ -5,7 +5,7 @@ meta {
 }
 
 get {
-  url: {{baseUrl}}/research
+  url: {{baseUrl}}/v1/research
   body: none
   auth: bearer
 }
@@ -19,7 +19,7 @@ example {
   description: OK
   
   request: {
-    url: {{baseUrl}}/research
+    url: {{baseUrl}}/v1/research
     method: GET
     mode: none
   }
@@ -58,7 +58,7 @@ example {
   description: Unauthorized
   
   request: {
-    url: {{baseUrl}}/research
+    url: {{baseUrl}}/v1/research
     method: GET
     mode: none
   }

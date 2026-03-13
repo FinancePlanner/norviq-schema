@@ -5,7 +5,7 @@ meta {
 }
 
 get {
-  url: {{baseUrl}}/targets
+  url: {{baseUrl}}/v1/targets
   body: none
   auth: bearer
 }
@@ -19,7 +19,7 @@ example {
   description: OK
   
   request: {
-    url: {{baseUrl}}/targets
+    url: {{baseUrl}}/v1/targets
     method: GET
     mode: none
   }
@@ -57,7 +57,7 @@ example {
   description: Unauthorized
   
   request: {
-    url: {{baseUrl}}/targets
+    url: {{baseUrl}}/v1/targets
     method: GET
     mode: none
   }

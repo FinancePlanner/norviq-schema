@@ -1,0 +1,47 @@
+meta {
+  name: Delete the authenticated user account
+  type: http
+  seq: 3
+}
+
+delete {
+  url: {{baseUrl}}/v1/users
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{baseUrl}}/v1/users
+    method: DELETE
+    mode: none
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "success": true,
+          "message": "User account deleted"
+        }
+      '''
+    }
+  }
+}

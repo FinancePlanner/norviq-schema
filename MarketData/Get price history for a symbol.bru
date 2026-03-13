@@ -5,7 +5,7 @@ meta {
 }
 
 get {
-  url: {{baseUrl}}/history/:symbol
+  url: {{baseUrl}}/v1/history/:symbol
   body: none
   auth: inherit
 }
@@ -15,7 +15,7 @@ example {
   description: OK
   
   request: {
-    url: {{baseUrl}}/history/:symbol
+    url: {{baseUrl}}/v1/history/:symbol
     method: GET
     mode: none
   }

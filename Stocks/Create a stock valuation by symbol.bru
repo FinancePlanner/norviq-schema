@@ -1,0 +1,99 @@
+meta {
+  name: Create a stock valuation by symbol
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/v1/stocks/symbol/:symbol/valuation
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "symbol": "AAPL",
+    "bearCase": {
+      "low": 140,
+      "high": 155
+    },
+    "baseCase": {
+      "low": 170,
+      "high": 185
+    },
+    "bullCase": {
+      "low": 200,
+      "high": 225
+    },
+    "rationale": "Base case assumes stable margins and services growth.",
+    "targetDate": "2026-12-31"
+  }
+}
+
+example {
+  name: 201 Response
+  description: Created
+  
+  request: {
+    url: {{baseUrl}}/v1/stocks/symbol/:symbol/valuation
+    method: POST
+    mode: json
+    body:json: {
+      {
+        "symbol": "AAPL",
+        "bearCase": {
+          "low": 140,
+          "high": 155
+        },
+        "baseCase": {
+          "low": 170,
+          "high": 185
+        },
+        "bullCase": {
+          "low": 200,
+          "high": 225
+        },
+        "rationale": "Base case assumes stable margins and services growth.",
+        "targetDate": "2026-12-31"
+      }
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 201
+      text: Created
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "symbol": "AAPL",
+          "bearCase": {
+            "low": 140,
+            "high": 155
+          },
+          "baseCase": {
+            "low": 170,
+            "high": 185
+          },
+          "bullCase": {
+            "low": 200,
+            "high": 225
+          },
+          "rationale": "Base case assumes stable margins and services growth.",
+          "targetDate": "2026-12-31"
+        }
+      '''
+    }
+  }
+}

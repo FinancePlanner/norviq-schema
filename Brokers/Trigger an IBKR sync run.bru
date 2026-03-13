@@ -5,7 +5,7 @@ meta {
 }
 
 post {
-  url: {{baseUrl}}/brokers/ibkr/sync
+  url: {{baseUrl}}/v1/brokers/ibkr/sync
   body: none
   auth: inherit
 }
@@ -15,7 +15,7 @@ example {
   description: OK
   
   request: {
-    url: {{baseUrl}}/brokers/ibkr/sync
+    url: {{baseUrl}}/v1/brokers/ibkr/sync
     method: POST
     mode: none
   }

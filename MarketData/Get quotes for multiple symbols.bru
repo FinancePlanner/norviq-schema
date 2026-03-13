@@ -1,0 +1,66 @@
+meta {
+  name: Get quotes for multiple symbols
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/v1/quote/batch
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+params:query {
+  symbols: AAPL,MSFT,NVDA
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{baseUrl}}/v1/quote/batch
+    method: GET
+    mode: none
+    params:query: {
+      symbols: AAPL,MSFT,NVDA
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "quotes": [
+            {
+              "symbol": "AAPL",
+              "price": 187.42,
+              "currency": "USD",
+              "asOf": "2026-03-13T12:00:00Z"
+            },
+            {
+              "symbol": "MSFT",
+              "price": 413.16,
+              "currency": "USD",
+              "asOf": "2026-03-13T12:00:00Z"
+            }
+          ]
+        }
+      '''
+    }
+  }
+}

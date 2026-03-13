@@ -5,7 +5,7 @@ meta {
 }
 
 get {
-  url: {{baseUrl}}/news
+  url: {{baseUrl}}/v1/news
   body: none
   auth: bearer
 }
@@ -23,7 +23,7 @@ example {
   description: OK
   
   request: {
-    url: {{baseUrl}}/news
+    url: {{baseUrl}}/v1/news
     method: GET
     mode: none
     params:query: {
@@ -67,7 +67,7 @@ example {
   description: Unauthorized
   
   request: {
-    url: {{baseUrl}}/news
+    url: {{baseUrl}}/v1/news
     method: GET
     mode: none
     params:query: {

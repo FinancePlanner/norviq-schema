@@ -5,7 +5,7 @@ meta {
 }
 
 get {
-  url: {{baseUrl}}/brokers/:provider
+  url: {{baseUrl}}/v1/brokers/:provider
   body: none
   auth: bearer
 }
@@ -19,7 +19,7 @@ example {
   description: OK
   
   request: {
-    url: {{baseUrl}}/brokers/:provider
+    url: {{baseUrl}}/v1/brokers/:provider
     method: GET
     mode: none
   }

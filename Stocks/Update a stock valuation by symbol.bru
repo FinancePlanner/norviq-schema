@@ -1,0 +1,99 @@
+meta {
+  name: Update a stock valuation by symbol
+  type: http
+  seq: 8
+}
+
+put {
+  url: {{baseUrl}}/v1/stocks/symbol/:symbol/valuation
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "symbol": "AAPL",
+    "bearCase": {
+      "low": 145,
+      "high": 160
+    },
+    "baseCase": {
+      "low": 175,
+      "high": 190
+    },
+    "bullCase": {
+      "low": 205,
+      "high": 230
+    },
+    "rationale": "Updated after reviewing the latest product cycle.",
+    "targetDate": "2026-12-31"
+  }
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{baseUrl}}/v1/stocks/symbol/:symbol/valuation
+    method: PUT
+    mode: json
+    body:json: {
+      {
+        "symbol": "AAPL",
+        "bearCase": {
+          "low": 145,
+          "high": 160
+        },
+        "baseCase": {
+          "low": 175,
+          "high": 190
+        },
+        "bullCase": {
+          "low": 205,
+          "high": 230
+        },
+        "rationale": "Updated after reviewing the latest product cycle.",
+        "targetDate": "2026-12-31"
+      }
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "symbol": "AAPL",
+          "bearCase": {
+            "low": 145,
+            "high": 160
+          },
+          "baseCase": {
+            "low": 175,
+            "high": 190
+          },
+          "bullCase": {
+            "low": 205,
+            "high": 230
+          },
+          "rationale": "Updated after reviewing the latest product cycle.",
+          "targetDate": "2026-12-31"
+        }
+      '''
+    }
+  }
+}

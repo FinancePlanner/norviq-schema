@@ -5,7 +5,7 @@ meta {
 }
 
 get {
-  url: {{baseUrl}}/news/:newsId
+  url: {{baseUrl}}/v1/news/:newsId
   body: none
   auth: bearer
 }
@@ -19,7 +19,7 @@ example {
   description: OK
   
   request: {
-    url: {{baseUrl}}/news/:newsId
+    url: {{baseUrl}}/v1/news/:newsId
     method: GET
     mode: none
   }
@@ -58,7 +58,7 @@ example {
   description: Unauthorized
   
   request: {
-    url: {{baseUrl}}/news/:newsId
+    url: {{baseUrl}}/v1/news/:newsId
     method: GET
     mode: none
   }
@@ -83,7 +83,7 @@ example {
   description: Not Found
   
   request: {
-    url: {{baseUrl}}/news/:newsId
+    url: {{baseUrl}}/v1/news/:newsId
     method: GET
     mode: none
   }

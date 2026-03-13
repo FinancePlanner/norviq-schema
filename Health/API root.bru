@@ -1,0 +1,40 @@
+meta {
+  name: API root
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/v1
+  body: none
+  auth: inherit
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{baseUrl}}/v1
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    headers: {
+      Content-Type: text/plain
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: text
+      content: '''
+        It works!
+      '''
+    }
+  }
+}

@@ -5,7 +5,7 @@ meta {
 }
 
 post {
-  url: {{baseUrl}}/brokers/import/csv
+  url: {{baseUrl}}/v1/brokers/import/csv
   body: none
   auth: bearer
 }
@@ -19,7 +19,7 @@ example {
   description: OK
   
   request: {
-    url: {{baseUrl}}/brokers/import/csv
+    url: {{baseUrl}}/v1/brokers/import/csv
     method: POST
     mode: none
   }

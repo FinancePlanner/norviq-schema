@@ -1,0 +1,51 @@
+meta {
+  name: Sync news items from configured provider
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/v1/news/sync
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{baseUrl}}/v1/news/sync
+    method: POST
+    mode: none
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "provider": "finnhub",
+          "symbolsCount": 12,
+          "fetchedCount": 36,
+          "insertedCount": 28,
+          "updatedCount": 4,
+          "skippedCount": 4
+        }
+      '''
+    }
+  }
+}

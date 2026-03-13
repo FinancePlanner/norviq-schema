@@ -5,7 +5,7 @@ meta {
 }
 
 post {
-  url: {{baseUrl}}/watchlist
+  url: {{baseUrl}}/v1/watchlist
   body: json
   auth: bearer
 }
@@ -25,7 +25,7 @@ example {
   description: OK
   
   request: {
-    url: {{baseUrl}}/watchlist
+    url: {{baseUrl}}/v1/watchlist
     method: POST
     mode: json
     body:json: {
@@ -62,7 +62,7 @@ example {
   description: Unauthorized
   
   request: {
-    url: {{baseUrl}}/watchlist
+    url: {{baseUrl}}/v1/watchlist
     method: POST
     mode: json
     body:json: {

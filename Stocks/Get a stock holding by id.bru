@@ -5,7 +5,7 @@ meta {
 }
 
 get {
-  url: {{baseUrl}}/stocks/:stockId
+  url: {{baseUrl}}/v1/stocks/:stockId
   body: none
   auth: bearer
 }
@@ -19,7 +19,7 @@ example {
   description: OK
   
   request: {
-    url: {{baseUrl}}/stocks/:stockId
+    url: {{baseUrl}}/v1/stocks/:stockId
     method: GET
     mode: none
   }
@@ -55,7 +55,7 @@ example {
   description: Unauthorized
   
   request: {
-    url: {{baseUrl}}/stocks/:stockId
+    url: {{baseUrl}}/v1/stocks/:stockId
     method: GET
     mode: none
   }
@@ -80,7 +80,7 @@ example {
   description: Not Found
   
   request: {
-    url: {{baseUrl}}/stocks/:stockId
+    url: {{baseUrl}}/v1/stocks/:stockId
     method: GET
     mode: none
   }

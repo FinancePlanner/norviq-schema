@@ -5,7 +5,7 @@ meta {
 }
 
 delete {
-  url: {{baseUrl}}/watchlist/:watchlistId
+  url: {{baseUrl}}/v1/watchlist/:watchlistId
   body: none
   auth: bearer
 }
@@ -19,7 +19,7 @@ example {
   description: No Content
   
   request: {
-    url: {{baseUrl}}/watchlist/:watchlistId
+    url: {{baseUrl}}/v1/watchlist/:watchlistId
     method: DELETE
     mode: none
   }
@@ -44,7 +44,7 @@ example {
   description: Unauthorized
   
   request: {
-    url: {{baseUrl}}/watchlist/:watchlistId
+    url: {{baseUrl}}/v1/watchlist/:watchlistId
     method: DELETE
     mode: none
   }
@@ -69,7 +69,7 @@ example {
   description: Not Found
   
   request: {
-    url: {{baseUrl}}/watchlist/:watchlistId
+    url: {{baseUrl}}/v1/watchlist/:watchlistId
     method: DELETE
     mode: none
   }

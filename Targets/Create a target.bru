@@ -5,7 +5,7 @@ meta {
 }
 
 post {
-  url: {{baseUrl}}/targets
+  url: {{baseUrl}}/v1/targets
   body: json
   auth: bearer
 }
@@ -29,7 +29,7 @@ example {
   description: OK
   
   request: {
-    url: {{baseUrl}}/targets
+    url: {{baseUrl}}/v1/targets
     method: POST
     mode: json
     body:json: {
@@ -74,7 +74,7 @@ example {
   description: Unauthorized
   
   request: {
-    url: {{baseUrl}}/targets
+    url: {{baseUrl}}/v1/targets
     method: POST
     mode: json
     body:json: {

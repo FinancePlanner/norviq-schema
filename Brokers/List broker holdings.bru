@@ -5,7 +5,7 @@ meta {
 }
 
 get {
-  url: {{baseUrl}}/brokers/holdings
+  url: {{baseUrl}}/v1/brokers/holdings
   body: none
   auth: inherit
 }
@@ -15,7 +15,7 @@ example {
   description: OK
   
   request: {
-    url: {{baseUrl}}/brokers/holdings
+    url: {{baseUrl}}/v1/brokers/holdings
     method: GET
     mode: none
   }

@@ -5,7 +5,7 @@ meta {
 }
 
 delete {
-  url: {{baseUrl}}/research/:researchId
+  url: {{baseUrl}}/v1/research/:researchId
   body: none
   auth: bearer
 }
@@ -19,7 +19,7 @@ example {
   description: No Content
   
   request: {
-    url: {{baseUrl}}/research/:researchId
+    url: {{baseUrl}}/v1/research/:researchId
     method: DELETE
     mode: none
   }
@@ -44,7 +44,7 @@ example {
   description: Unauthorized
   
   request: {
-    url: {{baseUrl}}/research/:researchId
+    url: {{baseUrl}}/v1/research/:researchId
     method: DELETE
     mode: none
   }
@@ -69,7 +69,7 @@ example {
   description: Not Found
   
   request: {
-    url: {{baseUrl}}/research/:researchId
+    url: {{baseUrl}}/v1/research/:researchId
     method: DELETE
     mode: none
   }

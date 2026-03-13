@@ -1,11 +1,11 @@
 meta {
   name: Hello world
   type: http
-  seq: 2
+  seq: 3
 }
 
 get {
-  url: {{baseUrl}}/hello
+  url: {{baseUrl}}/v1/hello
   body: none
   auth: inherit
 }
@@ -15,7 +15,7 @@ example {
   description: OK
   
   request: {
-    url: {{baseUrl}}/hello
+    url: {{baseUrl}}/v1/hello
     method: GET
     mode: none
   }

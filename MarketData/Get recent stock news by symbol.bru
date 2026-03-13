@@ -1,0 +1,57 @@
+meta {
+  name: Get recent stock news by symbol
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/v1/market/news
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+params:query {
+  symbol: AAPL
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{baseUrl}}/v1/market/news
+    method: GET
+    mode: none
+    params:query: {
+      symbol: AAPL
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+          {
+            "title": "Apple expands services bundle",
+            "url": "https://example.com/apple-news",
+            "date": "2026-03-13T09:30:00Z"
+          }
+        ]
+      '''
+    }
+  }
+}

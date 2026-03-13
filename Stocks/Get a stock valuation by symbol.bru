@@ -1,0 +1,60 @@
+meta {
+  name: Get a stock valuation by symbol
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/v1/stocks/symbol/:symbol/valuation
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{baseUrl}}/v1/stocks/symbol/:symbol/valuation
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "symbol": "AAPL",
+          "bearCase": {
+            "low": 140,
+            "high": 155
+          },
+          "baseCase": {
+            "low": 170,
+            "high": 185
+          },
+          "bullCase": {
+            "low": 200,
+            "high": 225
+          },
+          "rationale": "Base case assumes stable margins and services growth.",
+          "targetDate": "2026-12-31"
+        }
+      '''
+    }
+  }
+}

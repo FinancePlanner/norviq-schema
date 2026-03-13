@@ -5,7 +5,7 @@ meta {
 }
 
 get {
-  url: {{baseUrl}}/statistics/stocks/scenario-tracking
+  url: {{baseUrl}}/v1/statistics/stocks/scenario-tracking
   body: none
   auth: bearer
 }
@@ -19,7 +19,7 @@ example {
   description: OK
   
   request: {
-    url: {{baseUrl}}/statistics/stocks/scenario-tracking
+    url: {{baseUrl}}/v1/statistics/stocks/scenario-tracking
     method: GET
     mode: none
   }
@@ -129,7 +129,7 @@ example {
   description: Unauthorized
   
   request: {
-    url: {{baseUrl}}/statistics/stocks/scenario-tracking
+    url: {{baseUrl}}/v1/statistics/stocks/scenario-tracking
     method: GET
     mode: none
   }
@@ -154,7 +154,7 @@ example {
   description: Not Implemented
   
   request: {
-    url: {{baseUrl}}/statistics/stocks/scenario-tracking
+    url: {{baseUrl}}/v1/statistics/stocks/scenario-tracking
     method: GET
     mode: none
   }

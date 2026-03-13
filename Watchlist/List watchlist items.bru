@@ -5,7 +5,7 @@ meta {
 }
 
 get {
-  url: {{baseUrl}}/watchlist
+  url: {{baseUrl}}/v1/watchlist
   body: none
   auth: bearer
 }
@@ -19,7 +19,7 @@ example {
   description: OK
   
   request: {
-    url: {{baseUrl}}/watchlist
+    url: {{baseUrl}}/v1/watchlist
     method: GET
     mode: none
   }
@@ -53,7 +53,7 @@ example {
   description: Unauthorized
   
   request: {
-    url: {{baseUrl}}/watchlist
+    url: {{baseUrl}}/v1/watchlist
     method: GET
     mode: none
   }

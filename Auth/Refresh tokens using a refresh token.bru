@@ -5,7 +5,7 @@ meta {
 }
 
 post {
-  url: {{baseUrl}}/auth/refresh
+  url: {{baseUrl}}/v1/auth/refresh
   body: json
   auth: inherit
 }
@@ -21,7 +21,7 @@ example {
   description: OK
   
   request: {
-    url: {{baseUrl}}/auth/refresh
+    url: {{baseUrl}}/v1/auth/refresh
     method: POST
     mode: json
     body:json: {

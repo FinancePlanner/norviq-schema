@@ -5,13 +5,9 @@ meta {
 }
 
 post {
-  url: {{baseUrl}}/auth/login
+  url: {{baseUrl}}/v1/auth/login
   body: json
   auth: inherit
-}
-
-headers {
-  Authorization: Bearar {{accessToken}}
 }
 
 body:json {
@@ -21,28 +17,27 @@ body:json {
   }
 }
 
-vars:pre-request {
-  accessToken: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI3QTIzNUY0MS00NEVFLTRCNzgtQUE3NC02Q0Y4M0QyQTU5QzQiLCJleHAiOjE3NzExNTYyMTAuNTIzNjc1fQ.0qs5zPERs_-IxM6o5Vz4n2Jf1j2fUOrDhGYoZC5JIdA
-}
-
 script:post-response {
   if (res.getStatus() >= 200 && res.getStatus() < 300) {
-      const data = res.getBody();
-      const token = data.accessToken || data.token; 
-  
-      if (!token) throw new Error("Login succeeded but no token
-    found in response");
-  
-      // runtime var (works across requests in current run)
-      bru.setVar("token", token);
-  
-      // optional: env vars (can persist)
-      bru.setEnvVar("accessToken", token, { persist: true });
-      if (data.refreshToken) {
-        bru.setEnvVar("refreshToken", data.refreshToken,
-    { persist: true });
-      }
+    const data = res.getBody();
+    const token = data.token || data.accessToken;
+
+    if (!token) {
+      throw new Error("Login succeeded but no token was found in the response");
     }
+
+    // Runtime variables for the current run.
+    bru.setVar("token", token);
+    if (data.refreshToken) {
+      bru.setVar("refreshToken", data.refreshToken);
+    }
+
+    // Persist to the selected environment for later requests.
+    bru.setEnvVar("token", token, { persist: true });
+    if (data.refreshToken) {
+      bru.setEnvVar("refreshToken", data.refreshToken, { persist: true });
+    }
+  }
 }
 
 example {
@@ -50,7 +45,7 @@ example {
   description: OK
   
   request: {
-    url: {{baseUrl}}/auth/login
+    url: {{baseUrl}}/v1/auth/login
     method: POST
     mode: json
     body:json: {
