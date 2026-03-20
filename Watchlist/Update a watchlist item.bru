@@ -1,0 +1,136 @@
+meta {
+  name: Update a watchlist item
+  type: http
+  seq: 3
+}
+
+patch {
+  url: {{baseUrl}}/v1/watchlist/:watchlistId
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "note": "Conviction improved after earnings",
+    "status": "ready",
+    "lastReviewedAt": "2026-03-20",
+    "nextReviewAt": "2026-05-01"
+  }
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{baseUrl}}/v1/watchlist/:watchlistId
+    method: PATCH
+    mode: json
+    body:json: {
+      {
+        "note": "Conviction improved after earnings",
+        "status": "ready",
+        "lastReviewedAt": "2026-03-20",
+        "nextReviewAt": "2026-05-01"
+      }
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "id": "4c82f4c2-6767-4ebc-a25b-8ceeff8f6df4",
+          "symbol": "MSFT",
+          "note": "Conviction improved after earnings",
+          "status": "ready",
+          "createdAt": "2026-03-20T10:15:30.123Z",
+          "updatedAt": "2026-03-20T16:45:10.000Z",
+          "lastReviewedAt": "2026-03-20",
+          "nextReviewAt": "2026-05-01"
+        }
+      '''
+    }
+  }
+}
+
+example {
+  name: 401 Response
+  description: Unauthorized
+  
+  request: {
+    url: {{baseUrl}}/v1/watchlist/:watchlistId
+    method: PATCH
+    mode: json
+    body:json: {
+      {
+        "note": "Conviction improved after earnings",
+        "status": "ready",
+        "lastReviewedAt": "2026-03-20",
+        "nextReviewAt": "2026-05-01"
+      }
+    }
+  }
+  
+  response: {
+    status: {
+      code: 401
+      text: Unauthorized
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}
+
+example {
+  name: 404 Response
+  description: Not Found
+  
+  request: {
+    url: {{baseUrl}}/v1/watchlist/:watchlistId
+    method: PATCH
+    mode: json
+    body:json: {
+      {
+        "note": "Conviction improved after earnings",
+        "status": "ready",
+        "lastReviewedAt": "2026-03-20",
+        "nextReviewAt": "2026-05-01"
+      }
+    }
+  }
+  
+  response: {
+    status: {
+      code: 404
+      text: Not Found
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}

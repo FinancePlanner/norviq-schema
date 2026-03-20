@@ -22,7 +22,7 @@ Use it as the API contract companion for:
 - `Stocks/` - stock CRUD, bulk create, valuation CRUD
 - `Targets/` - target CRUD
 - `UserProfile/` - authenticated profile CRUD and id-based profile routes
-- `Watchlist/` - watchlist CRUD
+- `Watchlist/` - watchlist CRUD and status updates
 
 ## Getting started
 
@@ -117,3 +117,4 @@ Most backend routes are mounted under `{{baseUrl}}/v1`. The health check lives a
 | Watchlist | Add a symbol to the watchlist | POST | `{{baseUrl}}/v1/watchlist` | `Watchlist/Add a symbol to the watchlist.bru` |
 | Watchlist | Delete a watchlist item | DELETE | `{{baseUrl}}/v1/watchlist/:watchlistId` | `Watchlist/Delete a watchlist item.bru` |
 | Watchlist | List watchlist items | GET | `{{baseUrl}}/v1/watchlist` | `Watchlist/List watchlist items.bru` |
+| Watchlist | Update a watchlist item | PATCH | `{{baseUrl}}/v1/watchlist/:watchlistId` | `Watchlist/Update a watchlist item.bru` |

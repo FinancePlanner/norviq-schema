@@ -16,13 +16,16 @@ auth:bearer {
 
 body:json {
   {
-    "symbol": ""
+    "symbol": "MSFT",
+    "note": "Waiting for a better entry",
+    "status": "researching",
+    "nextReviewAt": "2026-04-15"
   }
 }
 
 example {
-  name: 200 Response
-  description: OK
+  name: 201 Response
+  description: Created
   
   request: {
     url: {{baseUrl}}/v1/watchlist
@@ -30,7 +33,54 @@ example {
     mode: json
     body:json: {
       {
-        "symbol": ""
+        "symbol": "MSFT",
+        "note": "Waiting for a better entry",
+        "status": "researching",
+        "nextReviewAt": "2026-04-15"
+      }
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 201
+      text: Created
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "id": "4c82f4c2-6767-4ebc-a25b-8ceeff8f6df4",
+          "symbol": "MSFT",
+          "note": "Waiting for a better entry",
+          "status": "researching",
+          "createdAt": "2026-03-20T10:15:30.123Z",
+          "updatedAt": null,
+          "lastReviewedAt": null,
+          "nextReviewAt": "2026-04-15"
+        }
+      '''
+    }
+  }
+}
+
+example {
+  name: 200 Response
+  description: Existing item reactivated or updated
+  
+  request: {
+    url: {{baseUrl}}/v1/watchlist
+    method: POST
+    mode: json
+    body:json: {
+      {
+        "symbol": "MSFT",
+        "status": "active"
       }
     }
   }
@@ -49,8 +99,14 @@ example {
       type: json
       content: '''
         {
-          "id": "",
-          "symbol": ""
+          "id": "4c82f4c2-6767-4ebc-a25b-8ceeff8f6df4",
+          "symbol": "MSFT",
+          "note": "Waiting for a better entry",
+          "status": "active",
+          "createdAt": "2026-03-20T10:15:30.123Z",
+          "updatedAt": "2026-03-21T08:30:00.000Z",
+          "lastReviewedAt": null,
+          "nextReviewAt": "2026-04-15"
         }
       '''
     }
@@ -67,7 +123,10 @@ example {
     mode: json
     body:json: {
       {
-        "symbol": ""
+        "symbol": "MSFT",
+        "note": "Waiting for a better entry",
+        "status": "researching",
+        "nextReviewAt": "2026-04-15"
       }
     }
   }
