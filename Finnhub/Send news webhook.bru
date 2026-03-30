@@ -1,0 +1,87 @@
+meta {
+  name: Send news webhook
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{FINNHUB_WEBHOOK_URL}}
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+  X-Finnhub-Secret: {{FINNHUB_WEBHOOK_SECRET}}
+}
+
+body:json {
+  {
+    "news": [
+      {
+        "category": "company",
+        "datetime": 1774884000,
+        "headline": "Apple launches a new service for enterprise customers",
+        "related": "AAPL,MSFT",
+        "source": "Reuters",
+        "summary": "Sample Finnhub webhook event used to test backend news ingestion.",
+        "url": "https://example.com/news/apple-enterprise-service"
+      }
+    ]
+  }
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{FINNHUB_WEBHOOK_URL}}
+    method: POST
+    mode: json
+    headers: {
+      Content-Type: application/json
+      X-Finnhub-Secret: {{FINNHUB_WEBHOOK_SECRET}}
+    }
+    body:json: {
+      {
+        "news": [
+          {
+            "category": "company",
+            "datetime": 1774884000,
+            "headline": "Apple launches a new service for enterprise customers",
+            "related": "AAPL,MSFT",
+            "source": "Reuters",
+            "summary": "Sample Finnhub webhook event used to test backend news ingestion.",
+            "url": "https://example.com/news/apple-enterprise-service"
+          }
+        ]
+      }
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "provider": "finnhub",
+          "receivedCount": 1,
+          "matchedSymbolsCount": 2,
+          "matchedUsersCount": 1,
+          "insertedCount": 2,
+          "skippedCount": 0
+        }
+      '''
+    }
+  }
+}

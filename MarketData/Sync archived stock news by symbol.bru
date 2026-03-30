@@ -1,0 +1,59 @@
+meta {
+  name: Sync archived stock news by symbol
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/v1/market/news/archive/sync
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+params:query {
+  symbol: AAPL
+  limit: 20
+}
+
+example {
+  name: 200 Response
+  description: Fetches news from the configured provider, upserts it into the backend archive, and returns the archived items.
+  
+  request: {
+    url: {{baseUrl}}/v1/market/news/archive/sync
+    method: POST
+    mode: none
+    params:query: {
+      symbol: AAPL
+      limit: 20
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+          {
+            "title": "Apple expands services bundle",
+            "url": "https://example.com/apple-news",
+            "date": "2026-03-13T09:30:00.000Z"
+          }
+        ]
+      '''
+    }
+  }
+}

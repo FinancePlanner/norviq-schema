@@ -1,0 +1,87 @@
+meta {
+  name: Get stock candles
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{FINNHUB_BASE_URL}}/stock/candle
+  body: none
+  auth: inherit
+}
+
+params:query {
+  symbol: AAPL
+  resolution: D
+  from: 1735976651
+  to: 1738741451
+  token: {{FINNHUB_API_KEY}}
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{FINNHUB_BASE_URL}}/stock/candle
+    method: GET
+    mode: none
+    params:query: {
+      symbol: AAPL
+      resolution: D
+      from: 1735976651
+      to: 1738741451
+      token: {{FINNHUB_API_KEY}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "c": [
+            217.68,
+            221.03,
+            219.89
+          ],
+          "h": [
+            222.49,
+            221.5,
+            220.94
+          ],
+          "l": [
+            217.19,
+            217.1402,
+            218.83
+          ],
+          "o": [
+            221.03,
+            218.55,
+            220
+          ],
+          "s": "ok",
+          "t": [
+            1569297600,
+            1569384000,
+            1569470400
+          ],
+          "v": [
+            33463820,
+            24018876,
+            20730608
+          ]
+        }
+      '''
+    }
+  }
+}

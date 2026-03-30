@@ -1,0 +1,56 @@
+meta {
+  name: Get quote
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{FINNHUB_BASE_URL}}/quote
+  body: none
+  auth: inherit
+}
+
+params:query {
+  symbol: AAPL
+  token: {{FINNHUB_API_KEY}}
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{FINNHUB_BASE_URL}}/quote
+    method: GET
+    mode: none
+    params:query: {
+      symbol: AAPL
+      token: {{FINNHUB_API_KEY}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "c": 261.74,
+          "h": 263.31,
+          "l": 260.68,
+          "o": 261.07,
+          "pc": 259.45,
+          "t": 1582641000
+        }
+      '''
+    }
+  }
+}

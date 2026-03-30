@@ -1,0 +1,64 @@
+meta {
+  name: Sync archived stock price history by symbol
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/v1/market/history/archive/sync
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+params:query {
+  symbol: AAPL
+  from: 2026-03-01
+  to: 2026-03-31
+}
+
+example {
+  name: 200 Response
+  description: Fetches bars from the configured provider, upserts them into the backend archive, and returns the archived result.
+  
+  request: {
+    url: {{baseUrl}}/v1/market/history/archive/sync
+    method: POST
+    mode: none
+    params:query: {
+      symbol: AAPL
+      from: 2026-03-01
+      to: 2026-03-31
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+          {
+            "date": "2026-03-10",
+            "open": 184.2,
+            "high": 188.0,
+            "low": 183.7,
+            "close": 187.4,
+            "volume": 55000000
+          }
+        ]
+      '''
+    }
+  }
+}

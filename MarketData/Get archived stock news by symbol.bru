@@ -1,0 +1,59 @@
+meta {
+  name: Get archived stock news by symbol
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/v1/market/news/archive
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+params:query {
+  symbol: AAPL
+  limit: 20
+}
+
+example {
+  name: 200 Response
+  description: Reads only the news already archived in the backend database without calling the upstream provider.
+  
+  request: {
+    url: {{baseUrl}}/v1/market/news/archive
+    method: GET
+    mode: none
+    params:query: {
+      symbol: AAPL
+      limit: 20
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+          {
+            "title": "Apple expands services bundle",
+            "url": "https://example.com/apple-news",
+            "date": "2026-03-13T09:30:00.000Z"
+          }
+        ]
+      '''
+    }
+  }
+}

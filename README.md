@@ -6,6 +6,7 @@ Use it as the API contract companion for:
 - Request paths and methods
 - Example request and response payloads
 - Auth flows with bearer and refresh tokens
+- Direct Finnhub reference requests with API-key auth
 - Local and custom Bruno environments
 
 ## What’s inside
@@ -13,6 +14,7 @@ Use it as the API contract companion for:
 - `Auth/` - registration, login, refresh, password reset, current user
 - `Brokers/` - broker connections, holdings, CSV import, IBKR sync
 - `Dashboard/` - aggregated home dashboard payload
+- `Finnhub/` - direct Finnhub reference requests for quote, search, company news, candles, profile, FX rates, and the backend news webhook
 - `Health/` - `/health`, `/v1`, and `/v1/hello`
 - `MarketData/` - quotes, batch quotes, FX, symbol search, detail/history/news lookups
 - `News/` - saved news CRUD, tracked-symbol feed, provider sync
@@ -30,9 +32,33 @@ Use it as the API contract companion for:
 2. Select an environment:
    - `environments/Local (docker-compose).bru` -> `baseUrl = http://localhost:8080`
    - `environments/Relative base URL.bru` -> set `baseUrl` to the target host
-3. Run `Auth/Login and receive tokens` to populate `{{token}}` for authenticated requests.
+3. Set `{{FINNHUB_API_KEY}}` in the selected Bruno environment if you want to run the direct Finnhub requests.
+4. Set `FINNHUB_API_KEY` on the backend if you want `POST {{baseUrl}}/v1/news/sync` to use Finnhub as the configured provider.
+5. If you are wiring Finnhub webhooks through the backend, also set `{{FINNHUB_WEBHOOK_URL}}` and `{{FINNHUB_WEBHOOK_SECRET}}`.
+6. Run `Auth/Login and receive tokens` to populate `{{token}}` for authenticated backend requests.
 
 Most backend routes are mounted under `{{baseUrl}}/v1`. The health check lives at `{{baseUrl}}/health`.
+
+## Authentication
+
+Backend requests in this collection use bearer auth with `{{token}}`.
+
+All direct Finnhub GET requests require either:
+- `token={{FINNHUB_API_KEY}}` in the query string
+- `X-Finnhub-Token: {{FINNHUB_API_KEY}}` as a header
+
+You can find the API key in the Finnhub Dashboard.
+
+The Finnhub request files in this collection default to the query-parameter form so they work immediately once `{{FINNHUB_API_KEY}}` is set.
+
+The Finnhub webhook request uses:
+- `POST {{FINNHUB_WEBHOOK_URL}}`
+- `X-Finnhub-Secret: {{FINNHUB_WEBHOOK_SECRET}}`
+
+`POST {{baseUrl}}/v1/news/sync` is different from the direct Finnhub requests:
+- it authenticates with backend bearer auth
+- it uses the backend's configured provider
+- when Finnhub is the provider, the backend must have `FINNHUB_API_KEY` configured
 
 ## Endpoint catalog
 
@@ -52,6 +78,13 @@ Most backend routes are mounted under `{{baseUrl}}/v1`. The health check lives a
 | Brokers | Upload a CSV and preview parsed rows | POST | `{{baseUrl}}/v1/brokers/import/csv` | `Brokers/Upload a CSV and preview parsed rows.bru` |
 | Brokers | Upload a CSV and upsert stocks | POST | `{{baseUrl}}/v1/brokers/import/csv/commit` | `Brokers/Upload a CSV and upsert stocks.bru` |
 | Dashboard | Get aggregated home dashboard data | GET | `{{baseUrl}}/v1/dashboard` | `Dashboard/Get aggregated home dashboard data.bru` |
+| Finnhub | Get company profile 2 | GET | `{{FINNHUB_BASE_URL}}/stock/profile2?symbol=AAPL&token={{FINNHUB_API_KEY}}` | `Finnhub/Get company profile 2.bru` |
+| Finnhub | Get company news | GET | `{{FINNHUB_BASE_URL}}/company-news?symbol=AAPL&from=2026-03-01&to=2026-03-30&token={{FINNHUB_API_KEY}}` | `Finnhub/Get company news.bru` |
+| Finnhub | Get forex rates | GET | `{{FINNHUB_BASE_URL}}/forex/rates?base=USD&token={{FINNHUB_API_KEY}}` | `Finnhub/Get forex rates.bru` |
+| Finnhub | Get quote | GET | `{{FINNHUB_BASE_URL}}/quote?symbol=AAPL&token={{FINNHUB_API_KEY}}` | `Finnhub/Get quote.bru` |
+| Finnhub | Get stock candles | GET | `{{FINNHUB_BASE_URL}}/stock/candle?symbol=AAPL&resolution=D&from=1735976651&to=1738741451&token={{FINNHUB_API_KEY}}` | `Finnhub/Get stock candles.bru` |
+| Finnhub | Search symbols-companies | GET | `{{FINNHUB_BASE_URL}}/search?q=apple&token={{FINNHUB_API_KEY}}` | `Finnhub/Search symbols-companies.bru` |
+| Finnhub | Send news webhook | POST | `{{FINNHUB_WEBHOOK_URL}}` | `Finnhub/Send news webhook.bru` |
 | Health | API root | GET | `{{baseUrl}}/v1` | `Health/API root.bru` |
 | Health | Health check root | GET | `{{baseUrl}}/health` | `Health/Health check root.bru` |
 | Health | Hello world | GET | `{{baseUrl}}/v1/hello` | `Health/Hello world.bru` |

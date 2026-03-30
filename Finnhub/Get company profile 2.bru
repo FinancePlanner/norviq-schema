@@ -1,0 +1,64 @@
+meta {
+  name: Get company profile 2
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{FINNHUB_BASE_URL}}/stock/profile2
+  body: none
+  auth: inherit
+}
+
+params:query {
+  symbol: AAPL
+  token: {{FINNHUB_API_KEY}}
+  ~isin: 
+  ~cusip: 
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{FINNHUB_BASE_URL}}/stock/profile2
+    method: GET
+    mode: none
+    params:query: {
+      symbol: AAPL
+      token: {{FINNHUB_API_KEY}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "country": "US",
+          "currency": "USD",
+          "exchange": "NASDAQ/NMS (GLOBAL MARKET)",
+          "ipo": "1980-12-12",
+          "marketCapitalization": 1415993,
+          "name": "Apple Inc",
+          "phone": "14089961010",
+          "shareOutstanding": 4375.47998046875,
+          "ticker": "AAPL",
+          "weburl": "https://www.apple.com/",
+          "logo": "https://static.finnhub.io/logo/87cb30d8-80df-11ea-8951-00000000092a.png",
+          "finnhubIndustry": "Technology"
+        }
+      '''
+    }
+  }
+}

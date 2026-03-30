@@ -1,0 +1,61 @@
+meta {
+  name: Get forex rates
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{FINNHUB_BASE_URL}}/forex/rates
+  body: none
+  auth: inherit
+}
+
+params:query {
+  base: USD
+  token: {{FINNHUB_API_KEY}}
+  ~date: 
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{FINNHUB_BASE_URL}}/forex/rates
+    method: GET
+    mode: none
+    params:query: {
+      base: USD
+      token: {{FINNHUB_API_KEY}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "base": "USD",
+          "quote": {
+            "CAD": 1.525368,
+            "CHF": 1.053259,
+            "CNY": 7.675235,
+            "EUR": 0.91,
+            "GBP": 0.874841,
+            "JPY": 114.583548,
+            "USD": 1
+          }
+        }
+      '''
+    }
+  }
+}

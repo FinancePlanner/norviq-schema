@@ -1,0 +1,65 @@
+meta {
+  name: Get earnings
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{FINNHUB_BASE_URL}}/company-news?symbol=ZETA&from=2026-03-01&to=2026-03-30&token={{FINNHUB_API_KEY}}
+  body: none
+  auth: inherit
+}
+
+params:query {
+  symbol: ZETA
+  from: 2026-03-01
+  to: 2026-03-30
+  token: {{FINNHUB_API_KEY}}
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{FINNHUB_BASE_URL}}/company-news
+    method: GET
+    mode: none
+    params:query: {
+      symbol: AAPL
+      from: 2026-03-01
+      to: 2026-03-30
+      token: {{FINNHUB_API_KEY}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+          {
+            "category": "company",
+            "datetime": 1774884000,
+            "headline": "Apple launches a new enterprise service",
+            "id": 42,
+            "image": "https://example.com/images/apple-enterprise-service.jpg",
+            "related": "AAPL,MSFT",
+            "source": "Reuters",
+            "summary": "Sample Finnhub company-news response used to validate backend sync mappings.",
+            "url": "https://example.com/news/apple-enterprise-service"
+          }
+        ]
+      '''
+    }
+  }
+}
