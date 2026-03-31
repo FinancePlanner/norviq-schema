@@ -12,8 +12,8 @@ post {
 
 body:json {
   {
-    "email": "user@example.com",
-    "password": "password123"
+    "email": "superduck69@email.com",
+    "password": "Kats0unam1!"
   }
 }
 
@@ -21,17 +21,17 @@ script:post-response {
   if (res.getStatus() >= 200 && res.getStatus() < 300) {
     const data = res.getBody();
     const token = data.token || data.accessToken;
-
+  
     if (!token) {
       throw new Error("Login succeeded but no token was found in the response");
     }
-
+  
     // Runtime variables for the current run.
     bru.setVar("token", token);
     if (data.refreshToken) {
       bru.setVar("refreshToken", data.refreshToken);
     }
-
+  
     // Persist to the selected environment for later requests.
     bru.setEnvVar("token", token, { persist: true });
     if (data.refreshToken) {

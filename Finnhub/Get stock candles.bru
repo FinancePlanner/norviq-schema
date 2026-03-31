@@ -5,13 +5,13 @@ meta {
 }
 
 get {
-  url: {{FINNHUB_BASE_URL}}/stock/candle
+  url: {{FINNHUB_BASE_URL}}/stock/candle?symbol=ZETA&resolution=D&from=1735976651&to=1738741451&token={{FINNHUB_API_KEY}}
   body: none
   auth: inherit
 }
 
 params:query {
-  symbol: AAPL
+  symbol: ZETA
   resolution: D
   from: 1735976651
   to: 1738741451

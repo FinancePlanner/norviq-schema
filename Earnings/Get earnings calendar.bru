@@ -1,0 +1,62 @@
+meta {
+  name: Get earnings calendar
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/v1/earnings/calendar?from=2024-01-01&to=2024-03-31&symbol=AAPL
+  body: none
+  auth: bearer
+}
+
+query {
+  from: 2024-01-01
+  to: 2024-03-31
+  symbol: AAPL
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+example {
+  name: 200 Response
+  description: Returns a list of earnings calendar events for the specified filters.
+  
+  request: {
+    url: {{baseUrl}}/v1/earnings/calendar?from=2024-01-01&to=2024-03-31&symbol=AAPL
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+          {
+            "date": "2024-02-01",
+            "epsActual": 2.18,
+            "epsEstimate": 2.1,
+            "hour": "amc",
+            "quarter": 1,
+            "revenueActual": 119575000000,
+            "revenueEstimate": 117910000000,
+            "symbol": "AAPL",
+            "year": 2024
+          }
+        ]
+      '''
+    }
+  }
+}

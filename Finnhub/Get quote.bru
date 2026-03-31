@@ -5,13 +5,13 @@ meta {
 }
 
 get {
-  url: {{FINNHUB_BASE_URL}}/quote
+  url: {{FINNHUB_BASE_URL}}/quote?symbol=ZETA&token={{FINNHUB_API_KEY}}
   body: none
   auth: inherit
 }
 
 params:query {
-  symbol: AAPL
+  symbol: ZETA
   token: {{FINNHUB_API_KEY}}
 }
 

@@ -5,13 +5,13 @@ meta {
 }
 
 get {
-  url: {{FINNHUB_BASE_URL}}/search
+  url: {{FINNHUB_BASE_URL}}/search?q=ZETA&token={{FINNHUB_API_KEY}}
   body: none
   auth: inherit
 }
 
 params:query {
-  q: apple
+  q: ZETA
   token: {{FINNHUB_API_KEY}}
   ~exchange: US
 }
