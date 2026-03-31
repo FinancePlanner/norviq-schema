@@ -7,7 +7,15 @@ meta {
 get {
   url: {{baseUrl}}/v1/quote/:symbol
   body: none
-  auth: inherit
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+params:path {
+  symbol: ZETA
 }
 
 example {
@@ -35,9 +43,15 @@ example {
       content: '''
         {
           "symbol": "",
-          "price": 0,
           "currency": "",
-          "asOf": ""
+          "c": 0,
+          "d": 0,
+          "dp": 0,
+          "h": 0,
+          "l": 0,
+          "o": 0,
+          "pc": 0,
+          "t": 0
         }
       '''
     }

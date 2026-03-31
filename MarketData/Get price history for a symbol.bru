@@ -7,7 +7,15 @@ meta {
 get {
   url: {{baseUrl}}/v1/history/:symbol
   body: none
-  auth: inherit
+  auth: bearer
+}
+
+params:path {
+  symbol: ZETA
+}
+
+auth:bearer {
+  token: {{token}}
 }
 
 example {

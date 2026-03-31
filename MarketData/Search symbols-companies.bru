@@ -5,13 +5,17 @@ meta {
 }
 
 get {
-  url: {{baseUrl}}/v1/search
+  url: {{baseUrl}}/v1/search?q=ZETA
   body: none
-  auth: inherit
+  auth: bearer
 }
 
 params:query {
-  ~q: 
+  q: ZETA
+}
+
+auth:bearer {
+  token: {{token}}
 }
 
 example {

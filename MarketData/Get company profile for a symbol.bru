@@ -1,0 +1,62 @@
+meta {
+  name: Get company profile for a symbol
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/v1/profile/:symbol
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+params:path {
+  symbol: ZETA
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{baseUrl}}/v1/profile/:symbol
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "country": "US",
+          "currency": "USD",
+          "estimateCurrency": "USD",
+          "exchange": "NEW YORK STOCK EXCHANGE, INC.",
+          "finnhubIndustry": "Technology",
+          "ipo": "2021-06-10",
+          "logo": "https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/950801514946.png",
+          "marketCapitalization": 4355.17,
+          "name": "Zeta Global Holdings Corp",
+          "phone": "18003464646",
+          "shareOutstanding": 244.12,
+          "ticker": "ZETA",
+          "weburl": "https://investors.zetaglobal.com/"
+        }
+      '''
+    }
+  }
+}

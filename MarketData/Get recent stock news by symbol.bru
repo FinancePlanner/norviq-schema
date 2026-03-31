@@ -5,17 +5,17 @@ meta {
 }
 
 get {
-  url: {{baseUrl}}/v1/market/news
+  url: {{baseUrl}}/v1/market/news?symbol=ZETA
   body: none
   auth: bearer
 }
 
-auth:bearer {
-  token: {{token}}
+params:query {
+  symbol: ZETA
 }
 
-params:query {
-  symbol: AAPL
+auth:bearer {
+  token: {{token}}
 }
 
 example {
