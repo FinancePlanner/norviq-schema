@@ -1,0 +1,72 @@
+meta {
+  name: Get cash flow statement
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{FMP_BASE_URL}}/stable/cash-flow-statement
+  body: none
+  auth: inherit
+}
+
+params:query {
+  symbol: AAPL
+  limit: 5
+  period: FY
+  apikey: {{FMP_API_KEY}}
+}
+
+example {
+  name: 200 Response
+  description: Direct FMP cash flow statement response.
+  
+  request: {
+    url: {{FMP_BASE_URL}}/stable/cash-flow-statement
+    method: GET
+    mode: none
+    params:query: {
+      symbol: AAPL
+      limit: 5
+      period: FY
+      apikey: {{FMP_API_KEY}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+          {
+            "date": "2024-09-28",
+            "symbol": "AAPL",
+            "reportedCurrency": "USD",
+            "cik": "0000320193",
+            "filingDate": "2024-11-01",
+            "acceptedDate": "2024-11-01 06:01:36",
+            "fiscalYear": "2024",
+            "period": "FY",
+            "netIncome": 93736000000,
+            "netCashProvidedByOperatingActivities": 118254000000,
+            "netCashProvidedByInvestingActivities": 2935000000,
+            "netCashProvidedByFinancingActivities": -121983000000,
+            "cashAtEndOfPeriod": 29943000000,
+            "operatingCashFlow": 118254000000,
+            "capitalExpenditure": -9447000000,
+            "freeCashFlow": 108807000000
+          }
+        ]
+      '''
+    }
+  }
+}

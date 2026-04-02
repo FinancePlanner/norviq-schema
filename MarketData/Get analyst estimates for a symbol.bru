@@ -1,0 +1,79 @@
+meta {
+  name: Get analyst estimates for a symbol
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{baseUrl}}/v1/market/analyst-estimates/:symbol
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~period: annual
+  ~limit: 10
+  ~page: 0
+}
+
+params:path {
+  symbol: AAPL
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+example {
+  name: 200 Response (Annual)
+  description: Returns the FMP-backed analyst financial estimates for the symbol.
+  
+  request: {
+    url: {{baseUrl}}/v1/market/analyst-estimates/AAPL?period=annual&limit=1
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+          {
+            "symbol": "AAPL",
+            "date": "2029-09-28",
+            "revenueLow": 483092500000,
+            "revenueHigh": 483093500000,
+            "revenueAvg": 483093000000,
+            "ebitdaLow": 155952166036,
+            "ebitdaHigh": 155952488856,
+            "ebitdaAvg": 155952327446,
+            "ebitLow": 140628295747,
+            "ebitHigh": 140628586847,
+            "ebitAvg": 140628441297,
+            "netIncomeLow": 139446957701,
+            "netIncomeHigh": 157185372990,
+            "netIncomeAvg": 149150359609,
+            "sgaExpenseLow": 31694652812,
+            "sgaExpenseHigh": 31694718420,
+            "sgaExpenseAvg": 31694685616,
+            "epsAvg": 9.68,
+            "epsHigh": 10.20148,
+            "epsLow": 9.05024,
+            "numAnalystsRevenue": 16,
+            "numAnalystsEps": 6
+          }
+        ]
+      '''
+    }
+  }
+}

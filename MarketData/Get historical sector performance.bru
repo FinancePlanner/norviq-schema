@@ -1,0 +1,57 @@
+meta {
+  name: Get historical sector performance
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{baseUrl}}/v1/market/historical-sector-performance
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+example {
+  name: 200 Response
+  description: Returns the FMP-backed historical sector performance rows.
+  
+  request: {
+    url: {{baseUrl}}/v1/historical-sector-performance
+    method: GET
+    mode: none
+    params:query: {
+      sector: Energy
+      exchange: NASDAQ
+      from: 2024-02-01
+      to: 2024-03-01
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+          {
+            "date": "2024-02-01",
+            "sector": "Energy",
+            "exchange": "NASDAQ",
+            "averageChange": 0.6397534025664513
+          }
+        ]
+      '''
+    }
+  }
+}

@@ -12,8 +12,12 @@ post {
 
 body:json {
   {
-    "email": "",
-    "password": ""
+    "username": "long_term_investor",
+    "password": "Kats0unam1!",
+    "email": "superduck69@email.com",
+    "firstName": "Jane",
+    "lastName": "Investor",
+    "dateOfBirth": "1990-01-15"
   }
 }
 
@@ -27,8 +31,12 @@ example {
     mode: json
     body:json: {
       {
-        "email": "",
-        "password": ""
+        "username": "long_term_investor",
+        "password": "Password123",
+        "email": "jane.investor@example.com",
+        "firstName": "Jane",
+        "lastName": "Investor",
+        "dateOfBirth": "1990-01-15"
       }
     }
   }
@@ -47,11 +55,16 @@ example {
       type: json
       content: '''
         {
-          "token": "",
-          "userId": "",
-          "expiresIn": 0,
-          "refreshToken": "",
-          "refreshExpiresIn": 0
+          "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.example",
+          "userId": "0DCCEA88-2CC4-4D0B-88A3-FC9D67B61234",
+          "expiresIn": 3600,
+          "refreshToken": "refresh-token-example",
+          "refreshExpiresIn": 2592000,
+          "username": "long_term_investor",
+          "email": "jane.investor@example.com",
+          "firstName": "Jane",
+          "lastName": "Investor",
+          "dateOfBirth": "1990-01-15T00:00:00Z"
         }
       '''
     }

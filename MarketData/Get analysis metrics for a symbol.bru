@@ -1,0 +1,70 @@
+meta {
+  name: Get analysis metrics for a symbol
+  type: http
+  seq: 18
+}
+
+get {
+  url: {{baseUrl}}/v1/market/analysis/:symbol
+  body: none
+  auth: bearer
+}
+
+params:path {
+  symbol: ZETA
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+example {
+  name: 200 Response
+  description: Returns the Analysis-tab metrics computed server-side from market data sources for a symbol supported by the current FMP plan tier.
+  
+  request: {
+    url: {{baseUrl}}/v1/market/analysis/:symbol
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "symbol": "UBER",
+          "ttmPE": 14.71424223813787,
+          "forwardPE": 35.88769263246781,
+          "twoYearForwardPE": 30.501861331583743,
+          "ttmEPSGrowth": 0.02335456475583871,
+          "currentYearExpectedEPSGrowth": -0.5900019788389239,
+          "nextYearEPSGrowth": 4.233333333333333,
+          "ttmRevenueGrowth": 0.18279594342625857,
+          "currentYearExpectedRevenueGrowth": 0.18279594342625857,
+          "nextYearRevenueGrowth": 0.17963573938467317,
+          "grossMargin": 0.39754311090604993,
+          "netMargin": 0.19326374070015573,
+          "ttmPEGRatio": -0.3737323507769843,
+          "lastYearEPSGrowth": 4.233333333333333,
+          "ttmVsNTMEPSGrowth": -0.6133565435947625,
+          "currentQuarterEPSGrowthVsPreviousYear": -0.6147,
+          "twoYearStackExpectedEPSGrowth": 1.145331979056497,
+          "lastYearRevenueGrowth": 0.17963573938467317,
+          "ttmVsNTMRevenueGrowth": 0,
+          "currentQuarterRevenueGrowthVsPreviousYear": 0.2541,
+          "twoYearStackExpectedRevenueGrowth": 0.3952742987272584
+        }
+      '''
+    }
+  }
+}

@@ -1,0 +1,74 @@
+meta {
+  name: Get basic financials
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{FINNHUB_BASE_URL}}/stock/metric
+  body: none
+  auth: inherit
+}
+
+params:query {
+  symbol: AAPL
+  metric: all
+  token: {{FINNHUB_API_KEY}}
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{FINNHUB_BASE_URL}}/stock/metric
+    method: GET
+    mode: none
+    params:query: {
+      symbol: AAPL
+      metric: all
+      token: {{FINNHUB_API_KEY}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "symbol": "AAPL",
+          "metricType": "all",
+          "metric": {
+            "52WeekHigh": 190.25,
+            "52WeekLow": 164.1,
+            "52WeekLowDate": "2026-01-14",
+            "beta": 1.2989
+          },
+          "series": {
+            "annual": {
+              "currentRatio": [
+                {
+                  "period": "2025-09-28",
+                  "v": 1.5401
+                },
+                {
+                  "period": "2024-09-29",
+                  "v": 1.1329
+                }
+              ]
+            }
+          }
+        }
+      '''
+    }
+  }
+}

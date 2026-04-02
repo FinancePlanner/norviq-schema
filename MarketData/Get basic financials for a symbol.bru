@@ -1,0 +1,71 @@
+meta {
+  name: Get basic financials for a symbol
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{baseUrl}}/v1/market/basic-financials/:symbol
+  body: none
+  auth: bearer
+}
+
+params:path {
+  symbol: ZETA
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+example {
+  name: 200 Response
+  description: Returns the backend's normalized and cached basic financials payload for the symbol.
+  
+  request: {
+    url: {{baseUrl}}/v1/basic-financials/:symbol
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "symbol": "AAPL",
+          "metricType": "all",
+          "metric": {
+            "52WeekHigh": 190.25,
+            "52WeekLow": 164.1,
+            "52WeekLowDate": "2026-01-14",
+            "beta": 1.2989
+          },
+          "series": {
+            "annual": {
+              "currentRatio": [
+                {
+                  "period": "2025-09-28",
+                  "v": 1.5401
+                },
+                {
+                  "period": "2024-09-29",
+                  "v": 1.1329
+                }
+              ]
+            }
+          }
+        }
+      '''
+    }
+  }
+}

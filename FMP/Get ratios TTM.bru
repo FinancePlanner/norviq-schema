@@ -1,0 +1,55 @@
+meta {
+  name: Get ratios TTM
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{FMP_BASE_URL}}/stable/ratios-ttm
+  body: none
+  auth: inherit
+}
+
+params:query {
+  symbol: AAPL
+  apikey: {{FMP_API_KEY}}
+}
+
+example {
+  name: 200 Response
+  description: Direct FMP ratios TTM response.
+  
+  request: {
+    url: {{FMP_BASE_URL}}/stable/ratios-ttm
+    method: GET
+    mode: none
+    params:query: {
+      symbol: AAPL
+      apikey: {{FMP_API_KEY}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+          {
+            "symbol": "AAPL",
+            "grossProfitMarginTTM": 0.46518849807964424,
+            "ebitMarginTTM": 0.3175535678188801
+          }
+        ]
+      '''
+    }
+  }
+}

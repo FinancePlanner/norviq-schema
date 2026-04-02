@@ -1,0 +1,59 @@
+meta {
+  name: Get grades consensus
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{FMP_BASE_URL}}/stable/grades-consensus
+  body: none
+  auth: inherit
+}
+
+params:query {
+  symbol: UBER
+  apikey: {{FMP_API_KEY}}
+}
+
+example {
+  name: 200 Response
+  description: Direct FMP grades consensus response for a symbol supported by the current FMP plan.
+  
+  request: {
+    url: {{FMP_BASE_URL}}/stable/grades-consensus
+    method: GET
+    mode: none
+    params:query: {
+      symbol: UBER
+      apikey: {{FMP_API_KEY}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+          {
+            "symbol": "UBER",
+            "strongBuy": 1,
+            "buy": 49,
+            "hold": 11,
+            "sell": 0,
+            "strongSell": 0,
+            "consensus": "Buy"
+          }
+        ]
+      '''
+    }
+  }
+}

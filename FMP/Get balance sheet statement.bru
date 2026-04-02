@@ -1,0 +1,70 @@
+meta {
+  name: Get balance sheet statement
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{FMP_BASE_URL}}/stable/balance-sheet-statement
+  body: none
+  auth: inherit
+}
+
+params:query {
+  symbol: AAPL
+  limit: 5
+  period: FY
+  apikey: {{FMP_API_KEY}}
+}
+
+example {
+  name: 200 Response
+  description: Direct FMP balance sheet statement response.
+  
+  request: {
+    url: {{FMP_BASE_URL}}/stable/balance-sheet-statement
+    method: GET
+    mode: none
+    params:query: {
+      symbol: AAPL
+      limit: 5
+      period: FY
+      apikey: {{FMP_API_KEY}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+          {
+            "date": "2024-09-28",
+            "symbol": "AAPL",
+            "reportedCurrency": "USD",
+            "cik": "0000320193",
+            "filingDate": "2024-11-01",
+            "acceptedDate": "2024-11-01 06:01:36",
+            "fiscalYear": "2024",
+            "period": "FY",
+            "cashAndCashEquivalents": 29943000000,
+            "totalAssets": 364980000000,
+            "totalLiabilities": 308030000000,
+            "totalStockholdersEquity": 56950000000,
+            "totalDebt": 106629000000,
+            "netDebt": 76686000000
+          }
+        ]
+      '''
+    }
+  }
+}

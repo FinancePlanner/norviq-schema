@@ -1,0 +1,62 @@
+meta {
+  name: Get financial growth
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{FMP_BASE_URL}}/stable/financial-growth
+  body: none
+  auth: inherit
+}
+
+params:query {
+  symbol: AAPL
+  limit: 5
+  period: FY
+  apikey: {{FMP_API_KEY}}
+}
+
+example {
+  name: 200 Response
+  description: Direct FMP financial growth response.
+  
+  request: {
+    url: {{FMP_BASE_URL}}/stable/financial-growth
+    method: GET
+    mode: none
+    params:query: {
+      symbol: AAPL
+      limit: 5
+      period: FY
+      apikey: {{FMP_API_KEY}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+          {
+            "symbol": "AAPL",
+            "date": "2024-09-28",
+            "fiscalYear": "2024",
+            "period": "FY",
+            "reportedCurrency": "USD",
+            "revenueGrowth": 0.020219940775141214
+          }
+        ]
+      '''
+    }
+  }
+}

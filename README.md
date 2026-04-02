@@ -14,7 +14,8 @@ Use it as the API contract companion for:
 - `Auth/` - registration, login, refresh, password reset, current user
 - `Brokers/` - broker connections, holdings, CSV import, IBKR sync
 - `Dashboard/` - aggregated home dashboard payload
-- `Finnhub/` - direct Finnhub reference requests for quote, search, company news, candles, profile, FX rates, and the backend news webhook
+- `FMP/` - direct FMP reference requests for cash flow, balance sheet, ratios, growth, grades, and sector performance
+- `Finnhub/` - direct Finnhub reference requests for quote, search, company news, basic financials, candles, profile, FX rates, and the backend news webhook
 - `Health/` - `/health`, `/v1`, and `/v1/hello`
 - `MarketData/` - quotes, batch quotes, FX, symbol search, detail/history/news lookups
 - `News/` - saved news CRUD, tracked-symbol feed, provider sync
@@ -33,9 +34,11 @@ Use it as the API contract companion for:
    - `environments/Local (docker-compose).bru` -> `baseUrl = http://localhost:8080`
    - `environments/Relative base URL.bru` -> set `baseUrl` to the target host
 3. Set `{{FINNHUB_API_KEY}}` in the selected Bruno environment if you want to run the direct Finnhub requests.
-4. Set `FINNHUB_API_KEY` on the backend if you want `POST {{baseUrl}}/v1/news/sync` to use Finnhub as the configured provider.
-5. If you are wiring Finnhub webhooks through the backend, also set `{{FINNHUB_WEBHOOK_URL}}` and `{{FINNHUB_WEBHOOK_SECRET}}`.
-6. Run `Auth/Login and receive tokens` to populate `{{token}}` for authenticated backend requests.
+4. Set `{{FMP_API_KEY}}` in the selected Bruno environment if you want to run the direct FMP requests.
+5. Set `FINNHUB_API_KEY` on the backend if you want `POST {{baseUrl}}/v1/news/sync` to use Finnhub as the configured provider.
+6. Set `FMP_API_KEY` on the backend if you want to run the FMP-backed market routes such as cash flow, balance sheet, ratios, grades, growth, and sector performance.
+7. If you are wiring Finnhub webhooks through the backend, also set `{{FINNHUB_WEBHOOK_URL}}` and `{{FINNHUB_WEBHOOK_SECRET}}`.
+8. Run `Auth/Login and receive tokens` to populate `{{token}}` for authenticated backend requests.
 
 Most backend routes are mounted under `{{baseUrl}}/v1`. The health check lives at `{{baseUrl}}/health`.
 
@@ -78,8 +81,10 @@ The Finnhub webhook request uses:
 | Brokers | Upload a CSV and preview parsed rows | POST | `{{baseUrl}}/v1/brokers/import/csv` | `Brokers/Upload a CSV and preview parsed rows.bru` |
 | Brokers | Upload a CSV and upsert stocks | POST | `{{baseUrl}}/v1/brokers/import/csv/commit` | `Brokers/Upload a CSV and upsert stocks.bru` |
 | Dashboard | Get aggregated home dashboard data | GET | `{{baseUrl}}/v1/dashboard` | `Dashboard/Get aggregated home dashboard data.bru` |
+| FMP | Get cash flow statement | GET | `{{FMP_BASE_URL}}/stable/cash-flow-statement?symbol=AAPL&limit=5&period=FY&apikey={{FMP_API_KEY}}` | `FMP/Get cash flow statement.bru` |
 | Finnhub | Get company profile 2 | GET | `{{FINNHUB_BASE_URL}}/stock/profile2?symbol=AAPL&token={{FINNHUB_API_KEY}}` | `Finnhub/Get company profile 2.bru` |
 | Finnhub | Get company news | GET | `{{FINNHUB_BASE_URL}}/company-news?symbol=AAPL&from=2026-03-01&to=2026-03-30&token={{FINNHUB_API_KEY}}` | `Finnhub/Get company news.bru` |
+| Finnhub | Get basic financials | GET | `{{FINNHUB_BASE_URL}}/stock/metric?symbol=AAPL&metric=all&token={{FINNHUB_API_KEY}}` | `Finnhub/Get basic financials.bru` |
 | Finnhub | Get forex rates | GET | `{{FINNHUB_BASE_URL}}/forex/rates?base=USD&token={{FINNHUB_API_KEY}}` | `Finnhub/Get forex rates.bru` |
 | Finnhub | Get quote | GET | `{{FINNHUB_BASE_URL}}/quote?symbol=AAPL&token={{FINNHUB_API_KEY}}` | `Finnhub/Get quote.bru` |
 | Finnhub | Get stock candles | GET | `{{FINNHUB_BASE_URL}}/stock/candle?symbol=AAPL&resolution=D&from=1735976651&to=1738741451&token={{FINNHUB_API_KEY}}` | `Finnhub/Get stock candles.bru` |
@@ -89,6 +94,8 @@ The Finnhub webhook request uses:
 | Health | Health check root | GET | `{{baseUrl}}/health` | `Health/Health check root.bru` |
 | Health | Hello world | GET | `{{baseUrl}}/v1/hello` | `Health/Hello world.bru` |
 | MarketData | Get a quote for a symbol | GET | `{{baseUrl}}/v1/quote/:symbol` | `MarketData/Get a quote for a symbol.bru` |
+| MarketData | Get cash flow statement for a symbol | GET | `{{baseUrl}}/v1/market/cash-flow-statement/:symbol` | `MarketData/Get cash flow statement for a symbol.bru` |
+| MarketData | Get basic financials for a symbol | GET | `{{baseUrl}}/v1/basic-financials/:symbol` | `MarketData/Get basic financials for a symbol.bru` |
 | MarketData | Get an FX rate | GET | `{{baseUrl}}/v1/fx` | `MarketData/Get an FX rate.bru` |
 | MarketData | Get price history for a symbol | GET | `{{baseUrl}}/v1/history/:symbol` | `MarketData/Get price history for a symbol.bru` |
 | MarketData | Get quotes for multiple symbols | GET | `{{baseUrl}}/v1/quote/batch` | `MarketData/Get quotes for multiple symbols.bru` |
