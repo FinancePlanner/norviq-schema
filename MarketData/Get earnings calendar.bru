@@ -1,0 +1,59 @@
+meta {
+  name: Get earnings calendar
+  type: http
+  seq: 21
+}
+
+get {
+  url: {{baseUrl}}/v1/market/earnings-calendar?from=2024-10-01&to=2024-12-31
+  body: none
+  auth: bearer
+}
+
+params:query {
+  from: 2024-10-01
+  to: 2024-12-31
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+example {
+  name: 200 Response
+  description: Returns FMP-backed earnings calendar.
+
+  request: {
+    url: {{baseUrl}}/v1/market/earnings-calendar?from=2024-10-01&to=2024-12-31
+    method: GET
+    mode: none
+  }
+
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+
+    status: {
+      code: 200
+      text: OK
+    }
+
+    body: {
+      type: json
+      content: '''
+        [
+          {
+            "symbol": "AAPL",
+            "date": "2024-10-29",
+            "epsActual": 1.64,
+            "epsEstimated": 1.60,
+            "revenueActual": 94930000000,
+            "revenueEstimated": 94400000000,
+            "lastUpdated": "2024-12-08"
+          }
+        ]
+      '''
+    }
+  }
+}

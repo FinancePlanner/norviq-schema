@@ -1,0 +1,62 @@
+meta {
+  name: Get earnings report for a symbol
+  type: http
+  seq: 20
+}
+
+get {
+  url: {{baseUrl}}/v1/market/earnings/:symbol?limit=10
+  body: none
+  auth: bearer
+}
+
+params:path {
+  symbol: AAPL
+}
+
+params:query {
+  limit: 10
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+example {
+  name: 200 Response
+  description: Returns FMP-backed earnings report for a symbol.
+
+  request: {
+    url: {{baseUrl}}/v1/market/earnings/AAPL?limit=10
+    method: GET
+    mode: none
+  }
+
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+
+    status: {
+      code: 200
+      text: OK
+    }
+
+    body: {
+      type: json
+      content: '''
+        [
+          {
+            "symbol": "AAPL",
+            "date": "2024-10-29",
+            "epsActual": 1.64,
+            "epsEstimated": 1.60,
+            "revenueActual": 94930000000,
+            "revenueEstimated": 94400000000,
+            "lastUpdated": "2024-12-08"
+          }
+        ]
+      '''
+    }
+  }
+}

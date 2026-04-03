@@ -1,0 +1,64 @@
+meta {
+  name: Compare analysis metrics for multiple symbols
+  type: http
+  seq: 19
+}
+
+get {
+  url: {{baseUrl}}/v1/market/compare?symbols=UBER,LYFT,DASH
+  body: none
+  auth: bearer
+}
+
+query {
+  symbols: UBER,LYFT,DASH
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+example {
+  name: 200 Response
+  description: Returns the Analysis-tab metrics computed server-side for up to 3 symbols at once.
+
+  request: {
+    url: {{baseUrl}}/v1/market/compare?symbols=UBER,LYFT,DASH
+    method: GET
+    mode: none
+  }
+
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+
+    status: {
+      code: 200
+      text: OK
+    }
+
+    body: {
+      type: json
+      content: '''
+        [
+          {
+            "symbol": "UBER",
+            "ttmPE": 14.81,
+            "forwardPE": 21.29
+          },
+          {
+            "symbol": "LYFT",
+            "ttmPE": null,
+            "forwardPE": 18.5
+          },
+          {
+            "symbol": "DASH",
+            "ttmPE": -45.6,
+            "forwardPE": 68.2
+          }
+        ]
+      '''
+    }
+  }
+}
