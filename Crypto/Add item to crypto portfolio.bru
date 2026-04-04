@@ -1,0 +1,66 @@
+meta {
+  name: Add item to crypto portfolio
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/v1/crypto/portfolio
+  body: json
+  auth: bearer
+}
+
+body:json {
+  {
+    "symbol": "ETHUSD",
+    "name": "Ethereum",
+    "quantity": 2.5,
+    "averageBuyPrice": 2800.0
+  }
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+example {
+  name: 201 Response
+  description: Created
+  
+  request: {
+    url: {{baseUrl}}/v1/crypto/portfolio
+    method: POST
+    body: {
+      "symbol": "ETHUSD",
+      "name": "Ethereum",
+      "quantity": 2.5,
+      "averageBuyPrice": 2800.0
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 201
+      text: Created
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "id": "f9b0a7e5-5678-9012-3456-7890abcdef12",
+          "symbol": "ETHUSD",
+          "name": "Ethereum",
+          "quantity": 2.5,
+          "averageBuyPrice": 2800.0,
+          "createdAt": "2026-04-04T12:05:00.000Z",
+          "updatedAt": "2026-04-04T12:05:00.000Z"
+        }
+      '''
+    }
+  }
+}

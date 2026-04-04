@@ -1,0 +1,57 @@
+meta {
+  name: Get batch crypto quotes
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/v1/crypto/batch-quotes
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{baseUrl}}/v1/crypto/batch-quotes
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+          {
+            "symbol": "BTCUSD",
+            "price": 118741.16,
+            "change": -37.93,
+            "volume": 75302985728
+          },
+          {
+            "symbol": "ETHUSD",
+            "price": 4250.80,
+            "change": -36.20,
+            "volume": 25302985728
+          }
+        ]
+      '''
+    }
+  }
+}

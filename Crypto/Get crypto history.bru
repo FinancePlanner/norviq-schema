@@ -1,0 +1,53 @@
+meta {
+  name: Get crypto history
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/v1/crypto/history/1hour/BTCUSD
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{baseUrl}}/v1/crypto/history/1hour/BTCUSD
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+          {
+            "date": "2025-07-24 12:00:00",
+            "open": 118779.09,
+            "high": 119535.45,
+            "low": 117435.22,
+            "close": 118741.16,
+            "volume": 75302985728
+          }
+        ]
+      '''
+    }
+  }
+}

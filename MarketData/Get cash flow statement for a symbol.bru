@@ -1,7 +1,7 @@
 meta {
   name: Get cash flow statement for a symbol
   type: http
-  seq: 17
+  seq: 20
 }
 
 get {
@@ -10,13 +10,13 @@ get {
   auth: bearer
 }
 
-params:path {
-  symbol: AAPL
-}
-
 params:query {
   limit: 5
   period: FY
+}
+
+params:path {
+  symbol: AAPL
 }
 
 auth:bearer {

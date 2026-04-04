@@ -1,0 +1,65 @@
+meta {
+  name: Get crypto news
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/v1/crypto/news/:symbol
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~page: 0
+  ~limit: 20
+  ~from: 2025-09-09
+  ~to: 2025-12-10
+}
+
+params:path {
+  symbol: BTCUSD
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{baseUrl}}/v1/crypto/news/BTCUSD
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+          {
+            "id": "1",
+            "symbol": "BTCUSD",
+            "headline": "Bitcoin Surges Past $118k",
+            "source": "CryptoNews",
+            "url": "https://example.com/1",
+            "summary": "The leading cryptocurrency continues its bull run.",
+            "publishedAt": "2026-04-04T10:00:00Z"
+          }
+        ]
+      '''
+    }
+  }
+}

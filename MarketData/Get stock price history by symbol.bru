@@ -1,7 +1,7 @@
 meta {
   name: Get stock price history by symbol
   type: http
-  seq: 6
+  seq: 7
 }
 
 get {
@@ -10,12 +10,12 @@ get {
   auth: bearer
 }
 
-auth:bearer {
-  token: {{token}}
-}
-
 params:query {
   symbol: AAPL
+}
+
+auth:bearer {
+  token: {{token}}
 }
 
 example {

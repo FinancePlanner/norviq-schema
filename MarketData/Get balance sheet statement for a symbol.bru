@@ -1,7 +1,7 @@
 meta {
   name: Get balance sheet statement for a symbol
   type: http
-  seq: 16
+  seq: 18
 }
 
 get {
@@ -10,13 +10,13 @@ get {
   auth: bearer
 }
 
-params:path {
-  symbol: UBER
-}
-
 params:query {
   limit: 5
   period: FY
+}
+
+params:path {
+  symbol: UBER
 }
 
 auth:bearer {

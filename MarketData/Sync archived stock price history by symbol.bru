@@ -1,7 +1,7 @@
 meta {
   name: Sync archived stock price history by symbol
   type: http
-  seq: 10
+  seq: 11
 }
 
 post {
@@ -10,14 +10,14 @@ post {
   auth: bearer
 }
 
-auth:bearer {
-  token: {{token}}
-}
-
 params:query {
   symbol: AAPL
   from: 2026-03-01
   to: 2026-03-31
+}
+
+auth:bearer {
+  token: {{token}}
 }
 
 example {

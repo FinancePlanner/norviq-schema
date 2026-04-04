@@ -1,0 +1,62 @@
+meta {
+  name: Get general crypto news
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/v1/crypto/news?from=2026-01-01&to=2026-03-03
+  body: none
+  auth: bearer
+}
+
+params:query {
+  from: 2026-01-01
+  to: 2026-03-03
+  ~page: 0
+  ~limit: 20
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{baseUrl}}/v1/crypto/news
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+          {
+            "symbol": "BTCUSD",
+            "publishedDate": "2025-02-03 23:32:19",
+            "publisher": "Coingape",
+            "title": "Crypto Prices Today Feb 4: BTC & Altcoins Recover Amid Pause On Trump's Tariffs",
+            "image": "https://images.financialmodelingprep.com/news/crypto-prices-today-feb-4-btc-altcoins-recover-amid-20250203.webp",
+            "site": "coingape.com",
+            "text": "Crypto prices today have shown signs of recovery as U.S. President Donald Trump's newly announced import tariffs on Canada and Mexico were paused for 30 days. Bitcoin (BTC) price regained its value, hitting a $102K high amid broader market recovery.",
+            "url": "https://coingape.com/crypto-prices-today-feb-4-btc-altcoins-recover-amid-20250203.webp"
+          }
+        ]
+      '''
+    }
+  }
+}

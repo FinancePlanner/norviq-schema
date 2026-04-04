@@ -1,7 +1,7 @@
 meta {
   name: Sync archived stock news by symbol
   type: http
-  seq: 12
+  seq: 13
 }
 
 post {
@@ -10,13 +10,13 @@ post {
   auth: bearer
 }
 
-auth:bearer {
-  token: {{token}}
-}
-
 params:query {
   symbol: AAPL
   limit: 20
+}
+
+auth:bearer {
+  token: {{token}}
 }
 
 example {

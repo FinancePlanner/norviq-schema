@@ -1,7 +1,7 @@
 meta {
   name: Get company profile for a symbol
   type: http
-  seq: 1
+  seq: 2
 }
 
 get {
@@ -10,12 +10,12 @@ get {
   auth: bearer
 }
 
-auth:bearer {
-  token: {{token}}
-}
-
 params:path {
   symbol: ZETA
+}
+
+auth:bearer {
+  token: {{token}}
 }
 
 example {

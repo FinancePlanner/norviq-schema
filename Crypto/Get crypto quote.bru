@@ -1,0 +1,68 @@
+meta {
+  name: Get crypto quote
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/v1/crypto/quote/:symbol
+  body: none
+  auth: bearer
+}
+
+params:path {
+  symbol: BTCUSD
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{baseUrl}}/v1/crypto/quote/BTCUSD
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+          {
+            "symbol": "BTCUSD",
+            "name": "Bitcoin USD",
+            "price": 118741.16,
+            "changePercentage": -0.03193323,
+            "change": -37.93,
+            "volume": 75302985728,
+            "dayLow": 117435.22,
+            "dayHigh": 119535.45,
+            "yearHigh": 123091.61,
+            "yearLow": 49121.24,
+            "marketCap": 2344693699320,
+            "priceAvg50": 109824.32,
+            "priceAvg200": 98161.086,
+            "exchange": "CRYPTO",
+            "open": 118779.09,
+            "previousClose": 118779.09,
+            "timestamp": 1753374602
+          }
+        ]
+      '''
+    }
+  }
+}

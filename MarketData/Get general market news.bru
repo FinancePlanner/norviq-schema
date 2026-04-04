@@ -1,0 +1,22 @@
+meta {
+  name: Get general market news
+  type: http
+  seq: 26
+}
+
+get {
+  url: {{baseUrl}}/v1/market/news/general
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~limit: 20
+  ~page: 0
+  ~from: 2025-01-01
+  ~to: 2025-12-31
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}

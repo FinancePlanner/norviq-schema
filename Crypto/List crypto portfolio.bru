@@ -1,0 +1,54 @@
+meta {
+  name: List crypto portfolio
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/v1/crypto/portfolio
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{baseUrl}}/v1/crypto/portfolio
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+          {
+            "id": "e8a9f6d4-1234-5678-9012-34567890abcd",
+            "symbol": "BTCUSD",
+            "name": "Bitcoin",
+            "quantity": 0.25,
+            "averageBuyPrice": 45000.0,
+            "createdAt": "2026-04-04T12:00:00.000Z",
+            "updatedAt": "2026-04-04T12:00:00.000Z"
+          }
+        ]
+      '''
+    }
+  }
+}

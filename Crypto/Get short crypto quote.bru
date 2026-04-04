@@ -1,0 +1,51 @@
+meta {
+  name: Get short crypto quote
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/v1/crypto/quote-short/BTCUSD
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{baseUrl}}/v1/crypto/quote-short/BTCUSD
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+          {
+            "symbol": "BTCUSD",
+            "price": 118741.16,
+            "change": -37.93,
+            "volume": 75302985728
+          }
+        ]
+      '''
+    }
+  }
+}

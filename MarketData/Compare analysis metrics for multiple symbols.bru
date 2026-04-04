@@ -1,7 +1,7 @@
 meta {
   name: Compare analysis metrics for multiple symbols
   type: http
-  seq: 19
+  seq: 27
 }
 
 get {
@@ -10,7 +10,7 @@ get {
   auth: bearer
 }
 
-query {
+params:query {
   symbols: UBER,LYFT,DASH
 }
 
@@ -21,23 +21,23 @@ auth:bearer {
 example {
   name: 200 Response
   description: Returns the Analysis-tab metrics computed server-side for up to 3 symbols at once.
-
+  
   request: {
     url: {{baseUrl}}/v1/market/compare?symbols=UBER,LYFT,DASH
     method: GET
     mode: none
   }
-
+  
   response: {
     headers: {
       Content-Type: application/json
     }
-
+  
     status: {
       code: 200
       text: OK
     }
-
+  
     body: {
       type: json
       content: '''

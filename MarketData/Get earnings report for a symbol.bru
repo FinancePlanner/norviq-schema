@@ -10,12 +10,12 @@ get {
   auth: bearer
 }
 
-params:path {
-  symbol: AAPL
-}
-
 params:query {
   limit: 10
+}
+
+params:path {
+  symbol: UBER
 }
 
 auth:bearer {
@@ -25,23 +25,23 @@ auth:bearer {
 example {
   name: 200 Response
   description: Returns FMP-backed earnings report for a symbol.
-
+  
   request: {
     url: {{baseUrl}}/v1/market/earnings/AAPL?limit=10
     method: GET
     mode: none
   }
-
+  
   response: {
     headers: {
       Content-Type: application/json
     }
-
+  
     status: {
       code: 200
       text: OK
     }
-
+  
     body: {
       type: json
       content: '''

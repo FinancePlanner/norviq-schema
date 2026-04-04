@@ -1,7 +1,7 @@
 meta {
   name: Get quotes for multiple symbols
   type: http
-  seq: 8
+  seq: 9
 }
 
 get {
@@ -10,12 +10,12 @@ get {
   auth: bearer
 }
 
-auth:bearer {
-  token: {{token}}
-}
-
 params:query {
   symbols: AAPL,MSFT,NVDA
+}
+
+auth:bearer {
+  token: {{token}}
 }
 
 example {

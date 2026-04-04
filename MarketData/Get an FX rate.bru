@@ -1,7 +1,7 @@
 meta {
   name: Get an FX rate
   type: http
-  seq: 4
+  seq: 5
 }
 
 get {
@@ -10,12 +10,12 @@ get {
   auth: bearer
 }
 
-auth:bearer {
-  token: {{token}}
-}
-
 params:query {
   ~pair: 
+}
+
+auth:bearer {
+  token: {{token}}
 }
 
 example {

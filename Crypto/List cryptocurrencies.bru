@@ -1,0 +1,53 @@
+meta {
+  name: List cryptocurrencies
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/v1/crypto/list
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{baseUrl}}/v1/crypto/list
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+          {
+            "symbol": "BTCUSD",
+            "name": "Bitcoin USD",
+            "exchange": "CRYPTO",
+            "icoDate": "2009-01-03",
+            "circulatingSupply": 19000000,
+            "totalSupply": 21000000
+          }
+        ]
+      '''
+    }
+  }
+}
