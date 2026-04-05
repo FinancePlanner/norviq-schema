@@ -1,0 +1,24 @@
+meta {
+  name: Create plan item
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/v1/budget/items
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "snapshotId": "REPLACE_WITH_SNAPSHOT_ID",
+    "title": "Groceries",
+    "plannedAmount": 300.0,
+    "pillar": "fundamentals"
+  }
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Delete plan item
+  type: http
+  seq: 8
+}
+
+delete {
+  url: {{baseUrl}}/v1/budget/items/:itemId
+  body: none
+  auth: bearer
+}
+
+params:path {
+  itemId: REPLACE_WITH_ITEM_ID
+}
+
+auth:bearer {
+  token: {{token}}
+}

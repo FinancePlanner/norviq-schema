@@ -1,0 +1,28 @@
+meta {
+  name: Update plan item
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{baseUrl}}/v1/budget/items/:itemId
+  body: json
+  auth: bearer
+}
+
+params:path {
+  itemId: REPLACE_WITH_ITEM_ID
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "snapshotId": "REPLACE_WITH_SNAPSHOT_ID",
+    "title": "Groceries",
+    "plannedAmount": 350.0,
+    "pillar": "fundamentals"
+  }
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Delete expense
+  type: http
+  seq: 12
+}
+
+delete {
+  url: {{baseUrl}}/v1/expenses/:expenseId
+  body: none
+  auth: bearer
+}
+
+params:path {
+  expenseId: REPLACE_WITH_EXPENSE_ID
+}
+
+auth:bearer {
+  token: {{token}}
+}

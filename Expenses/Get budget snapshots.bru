@@ -1,0 +1,20 @@
+meta {
+  name: Get budget snapshots
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/v1/budget/snapshots
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~year: 2025
+  ~month: 11
+}
+
+auth:bearer {
+  token: {{token}}
+}

@@ -1,0 +1,20 @@
+meta {
+  name: Get expenses
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/v1/expenses
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~from: 2025-11-01
+  ~to: 2025-11-30
+}
+
+auth:bearer {
+  token: {{token}}
+}

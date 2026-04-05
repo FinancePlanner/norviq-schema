@@ -1,0 +1,24 @@
+meta {
+  name: Create expense
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/v1/expenses
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "title": "Supermarket run",
+    "amount": 120.50,
+    "pillar": "fundamentals",
+    "occurredOn": "2025-11-15"
+  }
+}

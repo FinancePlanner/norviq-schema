@@ -1,0 +1,27 @@
+meta {
+  name: Create budget snapshot
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/v1/budget/snapshots
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "monthStart": "2025-11-01",
+    "netSalary": 2500.0,
+    "targetShares": {
+      "fundamentals": 0.5,
+      "futureYou": 0.2,
+      "fun": 0.3
+    }
+  }
+}
