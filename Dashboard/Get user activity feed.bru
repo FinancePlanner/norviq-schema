@@ -1,0 +1,82 @@
+meta {
+  name: Get user activity feed
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/v1/activities?limit=20
+  body: none
+  auth: bearer
+}
+
+params:query {
+  limit: 20
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+example {
+  name: 200 Response
+  description: OK
+  
+  request: {
+    url: {{baseUrl}}/v1/activities?limit=20
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+          {
+            "id": "11111111-1111-1111-1111-111111111111",
+            "userId": "22222222-2222-2222-2222-222222222222",
+            "type": "stock_added",
+            "title": "Stock Added",
+            "subtitle": "AAPL - Apple Inc.",
+            "amount": 5000.00,
+            "isGrowth": true,
+            "symbol": "chart.line.uptrend.xyaxis",
+            "createdAt": "2026-04-06T10:30:00Z"
+          },
+          {
+            "id": "33333333-3333-3333-3333-333333333333",
+            "userId": "22222222-2222-2222-2222-222222222222",
+            "type": "expense_recorded",
+            "title": "Expense Added",
+            "subtitle": "Groceries",
+            "amount": 150.00,
+            "isGrowth": false,
+            "symbol": "house.fill",
+            "createdAt": "2026-04-05T14:20:00Z"
+          },
+          {
+            "id": "44444444-4444-4444-4444-444444444444",
+            "userId": "22222222-2222-2222-2222-222222222222",
+            "type": "stock_updated",
+            "title": "Stock Updated",
+            "subtitle": "MSFT - Microsoft Corporation",
+            "amount": 3000.00,
+            "isGrowth": true,
+            "symbol": "chart.line.uptrend.xyaxis",
+            "createdAt": "2026-04-04T09:15:00Z"
+          }
+        ]
+      '''
+    }
+  }
+}

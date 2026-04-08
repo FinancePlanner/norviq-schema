@@ -1,0 +1,63 @@
+meta {
+  name: Create focus point
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/v1/goals
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "title": "Keep discretionary spend below 12%"
+  }
+}
+
+example {
+  name: 200 Response
+  description: OK
+
+  request: {
+    url: {{baseUrl}}/v1/goals
+    method: POST
+    mode: json
+    body: {
+      json: {
+        "title": "Keep discretionary spend below 12%"
+      }
+    }
+  }
+
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+
+    status: {
+      code: 200
+      text: OK
+    }
+
+    body: {
+      type: json
+      content: '''
+        {
+          "id": "11111111-1111-1111-1111-111111111111",
+          "title": "Keep discretionary spend below 12%",
+          "status": "pending",
+          "statusUpdatedBy": "manual",
+          "completedAt": null,
+          "createdAt": "2026-04-08T09:30:00Z",
+          "updatedAt": "2026-04-08T09:30:00Z"
+        }
+      '''
+    }
+  }
+}
