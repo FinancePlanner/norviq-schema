@@ -1,0 +1,61 @@
+meta {
+  name: Search assets for home
+  type: http
+  seq: 28
+}
+
+get {
+  url: {{baseUrl}}/v1/assets/search?q=AAPL&limit=20
+  body: none
+  auth: bearer
+}
+
+params:query {
+  q: AAPL
+  limit: 20
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+example {
+  name: 200 Response
+  description: OK
+
+  request: {
+    url: {{baseUrl}}/v1/assets/search
+    method: GET
+    mode: none
+    params:query: {
+      q: AAPL
+      limit: 20
+    }
+  }
+
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+
+    status: {
+      code: 200
+      text: OK
+    }
+
+    body: {
+      type: json
+      content: '''
+        [
+          {
+            "symbol": "AAPL",
+            "name": "Apple Inc",
+            "exchange": "NASDAQ",
+            "currency": "USD",
+            "conid": "265598"
+          }
+        ]
+      '''
+    }
+  }
+}

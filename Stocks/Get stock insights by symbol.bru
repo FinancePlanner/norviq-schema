@@ -1,0 +1,63 @@
+meta {
+  name: Get stock insights by symbol
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/v1/stocks/:symbol/insights
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+example {
+  name: 200 Response
+  description: OK
+
+  request: {
+    url: {{baseUrl}}/v1/stocks/AAPL/insights
+    method: GET
+    mode: none
+  }
+
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+
+    status: {
+      code: 200
+      text: OK
+    }
+
+    body: {
+      type: json
+      content: '''
+        {
+          "generatedAt": "2026-04-09T18:12:34.000Z",
+          "symbol": "AAPL",
+          "profile": {
+            "symbol": "AAPL",
+            "companyName": "Apple Inc.",
+            "currentPrice": 189.12,
+            "marketCap": 2789000000000,
+            "sharesOutstanding": 14700000000,
+            "metrics": {
+              "ttmPE": 28.4,
+              "forwardPE": 25.7
+            },
+            "dcfBasePrice": 201.33,
+            "dcfBearPrice": 162.1,
+            "dcfBullPrice": 239.8
+          },
+          "peers": [],
+          "projectionScenarios": []
+        }
+      '''
+    }
+  }
+}

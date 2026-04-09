@@ -5,7 +5,7 @@ meta {
 }
 
 get {
-  url: {{baseUrl}}/v1/search?q=ZETA
+  url: {{baseUrl}}/v1/market/search?q=ZETA
   body: none
   auth: bearer
 }
@@ -23,7 +23,7 @@ example {
   description: OK
   
   request: {
-    url: {{baseUrl}}/v1/search
+    url: {{baseUrl}}/v1/market/search
     method: GET
     mode: none
     params:query: {
