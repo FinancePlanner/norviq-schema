@@ -5,7 +5,7 @@ meta {
 }
 
 put {
-  url: {{baseUrl}}/v1/stocks/:stockId
+  url: {{baseUrl}}/v1/stocks/id/:stockId
   body: json
   auth: bearer
 }
@@ -30,7 +30,7 @@ example {
   description: OK
   
   request: {
-    url: {{baseUrl}}/v1/stocks/:stockId
+    url: {{baseUrl}}/v1/stocks/id/:stockId
     method: PUT
     mode: json
     body:json: {
@@ -77,7 +77,7 @@ example {
   description: Unauthorized
   
   request: {
-    url: {{baseUrl}}/v1/stocks/:stockId
+    url: {{baseUrl}}/v1/stocks/id/:stockId
     method: PUT
     mode: json
     body:json: {
@@ -112,7 +112,7 @@ example {
   description: Not Found
   
   request: {
-    url: {{baseUrl}}/v1/stocks/:stockId
+    url: {{baseUrl}}/v1/stocks/id/:stockId
     method: PUT
     mode: json
     body:json: {

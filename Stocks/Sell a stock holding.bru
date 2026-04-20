@@ -1,0 +1,67 @@
+meta {
+  name: Sell a stock holding
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/v1/stocks/id/:stockId/sell
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "sharesToSell": 1,
+    "sellPrice": 125.5,
+    "sellDate": "2026-04-10"
+  }
+}
+
+example {
+  name: 200 Response
+  description: OK
+
+  request: {
+    url: {{baseUrl}}/v1/stocks/id/00000000-0000-0000-0000-000000000000/sell
+    method: POST
+    mode: json
+    body:json: {
+      {
+        "sharesToSell": 1,
+        "sellPrice": 125.5,
+        "sellDate": "2026-04-10"
+      }
+    }
+  }
+
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+
+    status: {
+      code: 200
+      text: OK
+    }
+
+    body: {
+      type: json
+      content: '''
+        {
+          "id": "",
+          "symbol": "",
+          "category": "stock",
+          "shares": 0,
+          "buyPrice": 0,
+          "buyDate": "",
+          "notes": ""
+        }
+      '''
+    }
+  }
+}

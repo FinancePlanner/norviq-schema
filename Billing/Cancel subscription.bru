@@ -1,0 +1,15 @@
+meta {
+  name: Cancel subscription
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/v1/billing/cancel
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
