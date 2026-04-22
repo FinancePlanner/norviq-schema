@@ -5,18 +5,23 @@ meta {
 }
 
 post {
-  url: {{baseUrl}}/v1/billing/webhook
+  url: {{baseUrl}}/webhooks/revenuecat
   body: json
   auth: none
 }
 
+headers {
+  Authorization: {{revenueCatWebhookSecret}}
+}
+
 body:json {
   {
-    "type": "invoice.paid",
-    "data": {
-      "object": {
-        "id": "in_123"
-      }
+    "event": {
+      "id": "evt_123",
+      "type": "INITIAL_PURCHASE",
+      "app_user_id": "{{userId}}",
+      "product_id": "com.app.premium_yearly",
+      "expiration_at_ms": 1790000000000
     }
   }
 }
