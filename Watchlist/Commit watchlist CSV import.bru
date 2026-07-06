@@ -1,0 +1,76 @@
+meta {
+  name: Commit watchlist CSV import
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/v1/watchlist/import/csv/commit?watchlistListId={{watchlistListId}}
+  body: text
+  auth: bearer
+}
+
+headers {
+  Content-Type: text/csv
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:text {
+  symbol,notes
+  AAPL,AI infrastructure
+  MSFT,Cloud platform
+}
+
+example {
+  name: 200 Response
+  description: OK
+
+  request: {
+    url: {{baseUrl}}/v1/watchlist/import/csv/commit?watchlistListId={{watchlistListId}}
+    method: POST
+    mode: text
+    headers: {
+      Content-Type: text/csv
+    }
+    body:text: symbol,notes
+AAPL,AI infrastructure
+MSFT,Cloud platform
+  }
+
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+
+    status: {
+      code: 200
+      text: OK
+    }
+
+    body: {
+      type: json
+      content: '''
+        {
+          "watchlistListId": "00000000-0000-0000-0000-000000000001",
+          "inserted": [
+            {
+              "id": "4c82f4c2-6767-4ebc-a25b-8ceeff8f6df4",
+              "symbol": "AAPL",
+              "note": "AI infrastructure",
+              "status": "active",
+              "createdAt": "2026-03-20T10:15:30.123Z",
+              "updatedAt": null,
+              "lastReviewedAt": null,
+              "nextReviewAt": null
+            }
+          ],
+          "updated": [],
+          "errors": []
+        }
+      '''
+    }
+  }
+}

@@ -1,0 +1,81 @@
+meta {
+  name: Preview watchlist CSV import
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/v1/watchlist/import/csv/preview?watchlistListId={{watchlistListId}}
+  body: text
+  auth: bearer
+}
+
+headers {
+  Content-Type: text/csv
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:text {
+  symbol,notes
+  AAPL,AI infrastructure
+  MSFT,Cloud platform
+}
+
+example {
+  name: 200 Response
+  description: OK
+
+  request: {
+    url: {{baseUrl}}/v1/watchlist/import/csv/preview?watchlistListId={{watchlistListId}}
+    method: POST
+    mode: text
+    headers: {
+      Content-Type: text/csv
+    }
+    body:text: symbol,notes
+AAPL,AI infrastructure
+MSFT,Cloud platform
+  }
+
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+
+    status: {
+      code: 200
+      text: OK
+    }
+
+    body: {
+      type: json
+      content: '''
+        {
+          "watchlistListId": "00000000-0000-0000-0000-000000000001",
+          "items": [
+            {
+              "line": 2,
+              "symbol": "AAPL",
+              "note": "AI infrastructure",
+              "status": null,
+              "existingItemId": null,
+              "willUpdateExisting": false
+            },
+            {
+              "line": 3,
+              "symbol": "MSFT",
+              "note": "Cloud platform",
+              "status": null,
+              "existingItemId": null,
+              "willUpdateExisting": false
+            }
+          ],
+          "errors": []
+        }
+      '''
+    }
+  }
+}

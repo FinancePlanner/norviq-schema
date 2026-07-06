@@ -25,7 +25,7 @@ Use it as the API contract companion for:
 - `Stocks/` - stock CRUD, bulk create, valuation CRUD
 - `Targets/` - target CRUD
 - `UserProfile/` - authenticated profile CRUD and id-based profile routes
-- `Watchlist/` - watchlist CRUD and status updates
+- `Watchlist/` - watchlist CRUD, CSV import, and status updates
 
 ## Getting started
 
@@ -155,6 +155,8 @@ The Finnhub webhook request uses:
 | UserProfile | Update a user profile by id | PUT | `{{baseUrl}}/v1/users/:id` | `UserProfile/Update a user profile by id.bru` |
 | UserProfile | Update the authenticated user profile | PUT | `{{baseUrl}}/v1/users` | `UserProfile/Update the authenticated user profile.bru` |
 | Watchlist | Add a symbol to the watchlist | POST | `{{baseUrl}}/v1/watchlist` | `Watchlist/Add a symbol to the watchlist.bru` |
+| Watchlist | Commit watchlist CSV import | POST | `{{baseUrl}}/v1/watchlist/import/csv/commit` | `Watchlist/Commit watchlist CSV import.bru` |
 | Watchlist | Delete a watchlist item | DELETE | `{{baseUrl}}/v1/watchlist/:watchlistId` | `Watchlist/Delete a watchlist item.bru` |
 | Watchlist | List watchlist items | GET | `{{baseUrl}}/v1/watchlist` | `Watchlist/List watchlist items.bru` |
+| Watchlist | Preview watchlist CSV import | POST | `{{baseUrl}}/v1/watchlist/import/csv/preview` | `Watchlist/Preview watchlist CSV import.bru` |
 | Watchlist | Update a watchlist item | PATCH | `{{baseUrl}}/v1/watchlist/:watchlistId` | `Watchlist/Update a watchlist item.bru` |
