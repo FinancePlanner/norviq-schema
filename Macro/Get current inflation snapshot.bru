@@ -1,0 +1,24 @@
+meta {
+  name: Get current inflation snapshot
+  type: http
+  seq: 1
+}
+
+post {
+  body: none
+}
+
+get {
+  url: {{baseUrl}}/v1/macro/inflation/current
+  body: none
+  auth: inherit
+}
+
+params:query {
+  country: US
+  ~focus: utilities,food,shelter
+}
+
+headers {
+  Authorization: Bearer {{authToken}}
+}

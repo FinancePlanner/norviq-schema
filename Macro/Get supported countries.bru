@@ -1,0 +1,19 @@
+meta {
+  name: Get supported countries
+  type: http
+  seq: 2
+}
+
+post {
+  body: none
+}
+
+get {
+  url: {{baseUrl}}/v1/macro/supported-countries
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{authToken}}
+}

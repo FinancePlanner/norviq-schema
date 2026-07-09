@@ -1,0 +1,15 @@
+meta {
+  name: Get fed watch
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/v1/macro/fed-watch
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{authToken}}
+}

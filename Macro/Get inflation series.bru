@@ -1,0 +1,23 @@
+meta {
+  name: Get inflation series
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/v1/macro/inflation/series
+  body: none
+  auth: inherit
+}
+
+params:query {
+  country: US
+  series: core_pce
+  ~from: 2024-01-01
+  ~to: 2026-12-31
+  ~limit: 120
+}
+
+headers {
+  Authorization: Bearer {{authToken}}
+}

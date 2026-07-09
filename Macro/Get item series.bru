@@ -1,0 +1,21 @@
+meta {
+  name: Get item series
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/v1/macro/items/eggs/series
+  body: none
+  auth: inherit
+}
+
+params:query {
+  country: US
+  ~from: 2024-01-01
+  ~limit: 60
+}
+
+headers {
+  Authorization: Bearer {{authToken}}
+}
