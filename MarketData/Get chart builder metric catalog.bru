@@ -1,0 +1,61 @@
+meta {
+  name: Get chart builder metric catalog
+  type: http
+  seq: 29
+}
+
+get {
+  url: {{baseUrl}}/v1/market/chart-builder/metrics
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+example {
+  name: 200 Response
+  description: Returns the grouped metric catalog used by chart-builder clients.
+
+  request: {
+    url: {{baseUrl}}/v1/market/chart-builder/metrics
+    method: GET
+    mode: none
+  }
+
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+
+    status: {
+      code: 200
+      text: OK
+    }
+
+    body: {
+      type: json
+      content: '''
+        {
+          "groups": [
+            {
+              "key": "incomeStatement",
+              "label": "Income Statement",
+              "metrics": [
+                {
+                  "key": "revenue",
+                  "label": "Revenue",
+                  "group": "incomeStatement",
+                  "format": "currency",
+                  "aggregation": "flow",
+                  "supportsTTM": true
+                }
+              ]
+            }
+          ]
+        }
+      '''
+    }
+  }
+}

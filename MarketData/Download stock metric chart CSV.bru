@@ -1,0 +1,58 @@
+meta {
+  name: Download stock metric chart CSV
+  type: http
+  seq: 31
+}
+
+get {
+  url: {{baseUrl}}/v1/market/chart-builder/:symbol/csv
+  body: none
+  auth: bearer
+}
+
+params:query {
+  metrics: revenue,freeCashFlow,netProfitMargin
+  period: annual
+  limit: 10
+  ~compare: MSFT
+}
+
+params:path {
+  symbol: AAPL
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+example {
+  name: 200 Response
+  description: Downloads the selected aligned series as a UTF-8 CSV attachment.
+
+  request: {
+    url: {{baseUrl}}/v1/market/chart-builder/AAPL/csv?metrics=revenue,freeCashFlow&period=annual&limit=2
+    method: GET
+    mode: none
+  }
+
+  response: {
+    headers: {
+      Content-Type: text/csv; charset=utf-8
+      Content-Disposition: attachment; filename="AAPL-chart-builder-annual.csv"
+    }
+
+    status: {
+      code: 200
+      text: OK
+    }
+
+    body: {
+      type: text
+      content: '''
+        Period,Fiscal Year,Revenue,Free Cash Flow
+        FY2023,2023,383285000000,99584000000
+        FY2024,2024,391035000000,108807000000
+      '''
+    }
+  }
+}

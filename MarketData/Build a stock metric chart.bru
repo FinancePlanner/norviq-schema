@@ -1,0 +1,100 @@
+meta {
+  name: Build a stock metric chart
+  type: http
+  seq: 30
+}
+
+get {
+  url: {{baseUrl}}/v1/market/chart-builder/:symbol
+  body: none
+  auth: bearer
+}
+
+params:query {
+  metrics: revenue,freeCashFlow,netProfitMargin
+  period: annual
+  limit: 10
+  ~compare: MSFT
+}
+
+params:path {
+  symbol: AAPL
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+example {
+  name: 200 Response
+  description: Returns aligned chart series and backend-computed growth statistics.
+
+  request: {
+    url: {{baseUrl}}/v1/market/chart-builder/AAPL?metrics=revenue,freeCashFlow&period=annual&limit=2
+    method: GET
+    mode: none
+  }
+
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+
+    status: {
+      code: 200
+      text: OK
+    }
+
+    body: {
+      type: json
+      content: '''
+        {
+          "period": "annual",
+          "periods": [
+            {
+              "label": "FY2023",
+              "fiscalYear": "2023",
+              "fiscalPeriod": "FY",
+              "endDate": "2023-09-30"
+            },
+            {
+              "label": "FY2024",
+              "fiscalYear": "2024",
+              "fiscalPeriod": "FY",
+              "endDate": "2024-09-28"
+            }
+          ],
+          "series": [
+            {
+              "symbol": "AAPL",
+              "metricKey": "revenue",
+              "label": "Revenue",
+              "format": "currency",
+              "currency": "USD",
+              "values": [383285000000, 391035000000],
+              "growth": {
+                "yoy": [
+                  {
+                    "periodLabel": "FY2024",
+                    "absolute": 7750000000,
+                    "percent": 0.0202
+                  }
+                ],
+                "totalChange": 7750000000,
+                "totalChangePercent": 0.0202,
+                "cagr": null
+              }
+            }
+          ],
+          "companies": [
+            {
+              "symbol": "AAPL",
+              "name": "Apple Inc.",
+              "currency": "USD"
+            }
+          ]
+        }
+      '''
+    }
+  }
+}
