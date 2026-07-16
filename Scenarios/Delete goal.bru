@@ -1,0 +1,14 @@
+meta {
+  name: Delete financial goal
+  type: http
+  seq: 15
+}
+
+delete {
+  url: {{baseUrl}}/v1/financial-goals/{{goalId}}
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

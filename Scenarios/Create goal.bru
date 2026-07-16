@@ -1,0 +1,28 @@
+meta {
+  name: Create financial goal
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/v1/financial-goals
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "portfolioListId": "{{portfolioListId}}",
+    "name": "Retirement corpus",
+    "targetAmount": 1000000,
+    "targetDate": "2056-07-12T00:00:00Z",
+    "baseCurrency": "USD",
+    "monthlyContribution": 1000,
+    "annualContributionGrowth": 0.03,
+    "inflationAssumption": 0.02
+  }
+}

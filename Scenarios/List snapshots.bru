@@ -1,0 +1,14 @@
+meta {
+  name: List scenario snapshots
+  type: http
+  seq: 20
+}
+
+get {
+  url: {{baseUrl}}/v1/portfolio/scenario-snapshots
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

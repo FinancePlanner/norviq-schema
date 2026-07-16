@@ -1,0 +1,14 @@
+meta {
+  name: Delete holding risk profile
+  type: http
+  seq: 23
+}
+
+delete {
+  url: {{baseUrl}}/v1/holding-risk-profiles/{{riskProfileId}}
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

@@ -1,0 +1,14 @@
+meta {
+  name: Get financial goal
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{baseUrl}}/v1/financial-goals/{{goalId}}
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

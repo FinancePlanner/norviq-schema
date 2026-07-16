@@ -1,0 +1,22 @@
+meta {
+  name: Queue scenario run
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/v1/scenarios/{{scenarioId}}/runs
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "snapshotId": "{{snapshotId}}",
+    "seed": 42
+  }
+}

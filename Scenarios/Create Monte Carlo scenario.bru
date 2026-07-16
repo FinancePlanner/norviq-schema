@@ -1,0 +1,31 @@
+meta {
+  name: Create Monte Carlo scenario
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/v1/scenarios
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "portfolioListId": "{{portfolioListId}}",
+    "name": "30-year baseline",
+    "kind": "monte_carlo",
+    "isSaved": true,
+    "configuration": {
+      "path_count": 10000,
+      "horizon_months": 360,
+      "annual_return": 0.07,
+      "annual_volatility": 0.15,
+      "monthly_contribution": 500
+    }
+  }
+}
