@@ -1,0 +1,14 @@
+meta {
+  name: List holding risk profiles
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/v1/holding-risk-profiles
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

@@ -1,0 +1,14 @@
+meta {
+  name: List scenario runs
+  type: http
+  seq: 22
+}
+
+get {
+  url: {{baseUrl}}/v1/scenario-runs
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

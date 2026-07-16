@@ -1,0 +1,14 @@
+meta {
+  name: Cancel scenario run
+  type: http
+  seq: 9
+}
+
+delete {
+  url: {{baseUrl}}/v1/scenario-runs/{{runId}}
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

@@ -1,0 +1,32 @@
+meta {
+  name: Update scenario
+  type: http
+  seq: 18
+}
+
+put {
+  url: {{baseUrl}}/v1/scenarios/{{scenarioId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "portfolioListId": "{{portfolioListId}}",
+    "financialGoalId": "{{goalId}}",
+    "name": "30-year baseline (updated)",
+    "kind": "monte_carlo",
+    "isSaved": true,
+    "configuration": {
+      "path_count": 10000,
+      "horizon_months": 360,
+      "distribution": "normal",
+      "annual_return": 0.07,
+      "annual_volatility": 0.15
+    }
+  }
+}

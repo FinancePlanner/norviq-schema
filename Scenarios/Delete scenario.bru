@@ -1,0 +1,14 @@
+meta {
+  name: Delete scenario
+  type: http
+  seq: 19
+}
+
+delete {
+  url: {{baseUrl}}/v1/scenarios/{{scenarioId}}
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

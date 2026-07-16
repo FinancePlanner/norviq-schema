@@ -1,0 +1,15 @@
+meta {
+  name: Get scenario catalog
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/v1/scenarios/catalog
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

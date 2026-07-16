@@ -1,0 +1,26 @@
+meta {
+  name: Save holding risk profile
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/v1/holding-risk-profiles
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "holdingId": "{{holdingId}}",
+    "assetCategory": "stock",
+    "sector": "Technology",
+    "region": "US",
+    "benchmarkProxy": "SPY",
+    "factorOverrides": {}
+  }
+}

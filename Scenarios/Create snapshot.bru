@@ -1,0 +1,23 @@
+meta {
+  name: Create portfolio scenario snapshot
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/v1/portfolio/scenario-snapshots
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "portfolioListId": "{{portfolioListId}}",
+    "baseCurrency": "USD",
+    "cryptoHoldingIds": []
+  }
+}

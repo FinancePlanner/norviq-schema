@@ -1,0 +1,28 @@
+meta {
+  name: Update financial goal
+  type: http
+  seq: 14
+}
+
+put {
+  url: {{baseUrl}}/v1/financial-goals/{{goalId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "portfolioListId": "{{portfolioListId}}",
+    "name": "Retirement corpus (updated)",
+    "targetAmount": 1250000,
+    "targetDate": "2056-07-12T00:00:00Z",
+    "baseCurrency": "USD",
+    "monthlyContribution": 1250,
+    "annualContributionGrowth": 0.03,
+    "inflationAssumption": 0.02
+  }
+}
