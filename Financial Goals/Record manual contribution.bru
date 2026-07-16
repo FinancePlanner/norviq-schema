@@ -1,0 +1,23 @@
+meta {
+  name: Record manual contribution
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/v1/financial-goals/{{financialGoalId}}/contributions
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "amount": 1500,
+    "occurredAt": "2026-07-16",
+    "note": "Monthly investment"
+  }
+}
