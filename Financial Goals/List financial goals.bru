@@ -1,0 +1,15 @@
+meta {
+  name: List financial goals
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/v1/financial-goals
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

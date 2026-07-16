@@ -1,0 +1,39 @@
+meta {
+  name: Create financial goal
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/v1/financial-goals
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "name": "Financial independence",
+    "goalType": "financial_independence",
+    "targetAmount": 1800000,
+    "targetDate": "2045-07-16",
+    "baseCurrency": "EUR",
+    "startingCapital": 100000,
+    "monthlyContribution": 1500,
+    "annualContributionGrowth": 0,
+    "inflationAssumption": 0.02,
+    "riskProfile": "moderate",
+    "status": "active",
+    "portfolioAllocations": [
+      {
+        "id": "{{$guid}}",
+        "portfolioListId": "{{portfolioListId}}",
+        "allocationPercentage": 100
+      }
+    ],
+    "expenseCategoryLinks": []
+  }
+}
