@@ -1,0 +1,19 @@
+meta {
+  name: Get housing hub
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/v1/macro/housing?country=US
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{sessionToken}}
+}
+
+docs {
+  Lite housing hub (HPI, mortgage, rent, starts/supply where covered).
+}

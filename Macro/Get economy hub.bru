@@ -1,0 +1,19 @@
+meta {
+  name: Get economy hub
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/v1/macro/economy?country=US
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{sessionToken}}
+}
+
+docs {
+  Lite growth/labor hub (unemployment, GDP, Sahm, policy rate).
+}
